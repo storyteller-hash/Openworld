@@ -1,0 +1,3627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ХРОНИКИ ЭЛЬДОРА — Открытый Мир</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ═══ THEMES ═══ */
+  :root {
+    --gold: #c9a84c;
+    --gold-dim: #7a6130;
+    --ink: #0d0b08;
+    --parchment: #1a1510;
+    --parchment-mid: #221e17;
+    --parchment-light: #2d2720;
+    --text: #d4c5a0;
+    --text-dim: #8a7d60;
+    --accent: #8b3a2a;
+    --accent-bright: #c0522e;
+    --glow: rgba(201,168,76,0.15);
+    --border: rgba(201,168,76,0.25);
+    --theme-transition: background 0.8s, color 0.8s, border-color 0.8s, box-shadow 0.8s;
+  }
+  /* Cyberpunk */
+  :root[data-theme="cyberpunk"] {
+    --gold: #00f5ff;
+    --gold-dim: #007a8a;
+    --ink: #04060f;
+    --parchment: #080d1a;
+    --parchment-mid: #0d1425;
+    --parchment-light: #121c30;
+    --text: #b0d4e8;
+    --text-dim: #4a6a80;
+    --accent: #8b1a6b;
+    --accent-bright: #d420a0;
+    --glow: rgba(0,245,255,0.12);
+    --border: rgba(0,245,255,0.2);
+  }
+  /* Egypt */
+  :root[data-theme="egypt"] {
+    --gold: #d4a843;
+    --gold-dim: #8a6a20;
+    --ink: #0f0b04;
+    --parchment: #1c1508;
+    --parchment-mid: #261d0d;
+    --parchment-light: #332810;
+    --text: #e8d5a0;
+    --text-dim: #9a8050;
+    --accent: #1a6b6b;
+    --accent-bright: #30b0b0;
+    --glow: rgba(212,168,67,0.15);
+    --border: rgba(48,176,176,0.25);
+  }
+  /* Pirates */
+  :root[data-theme="pirates"] {
+    --gold: #5fc8c8;
+    --gold-dim: #2a7a7a;
+    --ink: #030c10;
+    --parchment: #081418;
+    --parchment-mid: #0d1e24;
+    --parchment-light: #102830;
+    --text: #a8ccd4;
+    --text-dim: #4a7880;
+    --accent: #7a4010;
+    --accent-bright: #c07020;
+    --glow: rgba(95,200,200,0.12);
+    --border: rgba(95,200,200,0.2);
+  }
+
+  /* Zombie Apocalypse */
+  :root[data-theme="zombie"] {
+    --gold: #7bc67b;
+    --gold-dim: #3a6a3a;
+    --ink: #030803;
+    --parchment: #080f08;
+    --parchment-mid: #0d180d;
+    --parchment-light: #122212;
+    --text: #a8c8a0;
+    --text-dim: #4a6a44;
+    --accent: #6b1a1a;
+    --accent-bright: #b03030;
+    --glow: rgba(123,198,123,0.12);
+    --border: rgba(123,198,123,0.2);
+  }
+  /* Postapocalypse */
+  :root[data-theme="postapoc"] {
+    --gold: #b8a060;
+    --gold-dim: #6a5a30;
+    --ink: #080704;
+    --parchment: #120f08;
+    --parchment-mid: #1a1608;
+    --parchment-light: #251f0a;
+    --text: #c8b880;
+    --text-dim: #7a6a40;
+    --accent: #5a3010;
+    --accent-bright: #a05020;
+    --glow: rgba(184,160,96,0.12);
+    --border: rgba(160,80,32,0.3);
+  }
+  /* Samurai Japan */
+  :root[data-theme="samurai"] {
+    --gold: #e8c060;
+    --gold-dim: #8a6a20;
+    --ink: #060408;
+    --parchment: #100c10;
+    --parchment-mid: #181018;
+    --parchment-light: #221520;
+    --text: #e0c8a8;
+    --text-dim: #806050;
+    --accent: #8b1a1a;
+    --accent-bright: #d43030;
+    --glow: rgba(232,192,96,0.12);
+    --border: rgba(180,40,40,0.3);
+  }
+  /* Gothic / Vampires */
+  :root[data-theme="gothic"] {
+    --gold: #9060c0;
+    --gold-dim: #502870;
+    --ink: #030206;
+    --parchment: #0a0510;
+    --parchment-mid: #100818;
+    --parchment-light: #180c22;
+    --text: #c8a8d8;
+    --text-dim: #6a4880;
+    --accent: #6b1a3a;
+    --accent-bright: #c02860;
+    --glow: rgba(144,96,192,0.14);
+    --border: rgba(144,96,192,0.22);
+  }
+  /* Slavic Fantasy */
+  :root[data-theme="slavic"] {
+    --gold: #70b840;
+    --gold-dim: #3a6820;
+    --ink: #030806;
+    --parchment: #070f08;
+    --parchment-mid: #0c1810;
+    --parchment-light: #122015;
+    --text: #b8d8a0;
+    --text-dim: #507040;
+    --accent: #3a6a20;
+    --accent-bright: #70b840;
+    --glow: rgba(112,184,64,0.12);
+    --border: rgba(112,184,64,0.22);
+  }
+  /* Wild West */
+  :root[data-theme="western"] {
+    --gold: #d4903a;
+    --gold-dim: #805020;
+    --ink: #080503;
+    --parchment: #140e06;
+    --parchment-mid: #1e1608;
+    --parchment-light: #2a1e0a;
+    --text: #e0c090;
+    --text-dim: #907040;
+    --accent: #7a3a10;
+    --accent-bright: #c06020;
+    --glow: rgba(212,144,58,0.13);
+    --border: rgba(212,144,58,0.25);
+  }
+  /* Ancient Rome / Greece */
+  :root[data-theme="ancient"] {
+    --gold: #d4c080;
+    --gold-dim: #8a7840;
+    --ink: #06050a;
+    --parchment: #100e16;
+    --parchment-mid: #181520;
+    --parchment-light: #221e2c;
+    --text: #e8dfc0;
+    --text-dim: #908060;
+    --accent: #4a2880;
+    --accent-bright: #8050d0;
+    --glow: rgba(212,192,128,0.12);
+    --border: rgba(128,80,208,0.25);
+  }
+  /* High Fantasy (Tolkien) */
+  :root[data-theme="highfantasy"] {
+    --gold: #f0d060;
+    --gold-dim: #a08030;
+    --ink: #030408;
+    --parchment: #080a12;
+    --parchment-mid: #101420;
+    --parchment-light: #181e2e;
+    --text: #e0dcc0;
+    --text-dim: #80785a;
+    --accent: #2a5a30;
+    --accent-bright: #508860;
+    --glow: rgba(240,208,96,0.13);
+    --border: rgba(240,208,96,0.22);
+  }
+
+  body { transition: var(--theme-transition); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ─── BACKGROUND ─── */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(139,58,42,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(13,11,8,0.9) 0%, transparent 70%);
+  }
+  .bg-noise {
+    position: fixed; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* ─── SETUP SCREEN ─── */
+  #setup-screen {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: flex-start; justify-content: center;
+    background: var(--ink);
+    overflow-y: auto;
+    padding: 24px 16px;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+  #setup-screen.hidden { opacity: 0; visibility: hidden; }
+
+  .setup-box {
+    width: min(520px, 92vw);
+    border: 1px solid var(--border);
+    background: var(--parchment);
+    padding: 36px 32px;
+    position: relative;
+    box-shadow: 0 0 80px rgba(201,168,76,0.08), inset 0 0 40px rgba(0,0,0,0.4);
+    margin: auto;
+    flex-shrink: 0;
+  }
+  .setup-box::before, .setup-box::after {
+    content: '';
+    position: absolute;
+    border: 1px solid var(--gold-dim);
+    inset: 8px;
+    pointer-events: none;
+  }
+  .setup-box::after { inset: 12px; border-color: rgba(201,168,76,0.1); }
+
+  .setup-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(201,168,76,0.4);
+    letter-spacing: 2px;
+  }
+  .setup-subtitle {
+    font-style: italic;
+    color: var(--text-dim);
+    text-align: center;
+    margin-bottom: 32px;
+    font-size: 0.95rem;
+  }
+
+  .field-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .field-input, .field-select {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    outline: none;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .field-input:focus, .field-select:focus {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 20px rgba(201,168,76,0.1);
+  }
+  .field-select option { background: var(--parchment); }
+
+  .api-note {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: -14px;
+    margin-bottom: 20px;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #6b3020, #8b3a2a);
+    border: 1px solid var(--accent-bright);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-start::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(201,168,76,0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-start:hover { box-shadow: 0 0 30px rgba(139,58,42,0.5); }
+  .btn-start:hover::before { opacity: 1; }
+
+  .save-notice {
+    font-size: 0.82rem;
+    color: var(--gold-dim);
+    font-style: italic;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  /* ─── MAIN GAME ─── */
+  #game-screen {
+    position: fixed; inset: 0; z-index: 50;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 1fr;
+    transition: opacity 0.8s, visibility 0.8s, grid-template-columns 0.3s ease;
+    opacity: 0; visibility: hidden;
+  }
+  #game-screen.visible { opacity: 1; visibility: visible; }
+  #game-screen.sidebar-hidden { grid-template-columns: 0px 1fr; }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    background: var(--parchment);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+  }
+
+  .char-header {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .char-avatar {
+    width: 44px; height: 44px;
+    border: 2px solid var(--gold-dim);
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    background: radial-gradient(circle, rgba(201,168,76,0.1), transparent);
+    box-shadow: 0 0 20px rgba(201,168,76,0.15);
+  }
+  .char-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  .char-class {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .stats-block {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .stat-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 6px;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    width: 46px;
+    flex-shrink: 0;
+  }
+  .stat-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .stat-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.6s ease;
+  }
+  .stat-fill.hp { background: linear-gradient(to right, #6b2020, #c0522e); }
+  .stat-fill.mp { background: linear-gradient(to right, #1a2a6b, #2e6ec0); }
+  .stat-fill.xp { background: linear-gradient(to right, #2a5a20, #4ec030); }
+  .stat-val {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Stat change flash animation */
+  @keyframes statFlashGreen {
+    0% { background: rgba(80,200,80,0.3); }
+    100% { background: transparent; }
+  }
+  @keyframes statFlashRed {
+    0% { background: rgba(200,60,60,0.3); }
+    100% { background: transparent; }
+  }
+  .stat-row.flash-up { animation: statFlashGreen 0.8s ease-out; }
+  .stat-row.flash-down { animation: statFlashRed 0.8s ease-out; }
+
+  /* Inventory item flash */
+  @keyframes invFlashAdd {
+    0% { background: rgba(80,200,80,0.25); color: #90e890; }
+    100% { background: transparent; color: var(--text-dim); }
+  }
+  @keyframes invFlashRemove {
+    0% { background: rgba(200,60,60,0.2); color: #e88080; }
+    100% { background: transparent; color: var(--text-dim); }
+  }
+  .inv-item.flash-add { animation: invFlashAdd 1s ease-out; }
+  .inv-item.flash-remove { animation: invFlashRemove 0.6s ease-out; }
+
+  .location-block {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .location-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .location-name {
+    font-size: 0.8rem;
+    color: var(--text);
+    font-style: italic;
+  }
+  .location-day {
+    font-size: 0.65rem;
+    color: var(--gold-dim);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+
+  .inventory-block {
+    padding: 10px 16px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .inventory-block::-webkit-scrollbar { width: 4px; }
+  .inventory-block::-webkit-scrollbar-track { background: transparent; }
+  .inventory-block::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  .inv-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+  .inv-item {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    padding: 2px 0;
+    display: flex;
+    gap: 5px;
+  }
+  .inv-item span { color: var(--gold-dim); }
+
+  .sidebar-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .btn-small {
+    flex: 1;
+    padding: 6px 3px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-small:hover {
+    border-color: var(--gold-dim);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* ─── MAIN PANEL ─── */
+  .main-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--parchment-mid);
+    position: relative;
+  }
+
+  /* Top bar */
+  .top-bar {
+    padding: 8px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--parchment);
+    flex-shrink: 0;
+  }
+  .game-title-small {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    opacity: 0.8;
+    flex: 1;
+  }
+  .time-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+  }
+  .weather-badge {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+  .btn-settings {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 4px 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-settings:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  /* Story log */
+  .story-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 24px;
+    scroll-behavior: smooth;
+  }
+  .story-log::-webkit-scrollbar { width: 5px; }
+  .story-log::-webkit-scrollbar-track { background: transparent; }
+  .story-log::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  .story-entry {
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-narrator {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .entry-narrator em { color: var(--gold); font-style: italic; }
+  .entry-narrator strong { color: #d4bfb0; font-weight: 400; }
+
+  .entry-player {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.25);
+    border-left: 2px solid var(--accent);
+    margin-top: -4px;
+  }
+  .entry-player-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    color: var(--accent-bright);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .entry-player-text {
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  .entry-system {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 1px;
+    color: var(--gold-dim);
+    text-align: center;
+    padding: 6px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    margin: 4px 0;
+  }
+
+  /* Typing indicator */
+  .typing-indicator {
+    display: none;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 0;
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.8rem;
+  }
+  .typing-indicator.visible { display: flex; }
+  .typing-dots { display: flex; gap: 4px; }
+  .typing-dots span {
+    width: 4px; height: 4px;
+    background: var(--gold-dim);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Input area */
+  .input-area {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    background: var(--parchment);
+    padding: 10px 18px 14px;
+  }
+  .input-hint {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 7px;
+    opacity: 0.6;
+  }
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .action-input {
+    flex: 1;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 13px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.9rem;
+    outline: none;
+    resize: none;
+    min-height: 42px;
+    max-height: 120px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    line-height: 1.5;
+  }
+  .action-input:focus {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 20px rgba(201,168,76,0.08);
+  }
+  .action-input::placeholder { color: var(--text-dim); opacity: 0.5; font-size: 0.85rem; }
+  .btn-send {
+    padding: 9px 18px;
+    background: linear-gradient(135deg, #4a1f14, #6b3020);
+    border: 1px solid var(--accent);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    align-self: stretch;
+  }
+  .btn-send:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6b3020, #8b3a2a);
+    box-shadow: 0 0 20px rgba(139,58,42,0.4);
+  }
+  .btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ─── SETTINGS MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.8);
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    width: min(480px, 90vw);
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    padding: 36px 32px;
+    position: relative;
+    margin: auto;
+    flex-shrink: 0;
+  }
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    width: 28px; height: 28px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--gold-dim); color: var(--gold); }
+  .modal-btn {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+  .modal-btn:hover { border-color: var(--gold-dim); background: rgba(201,168,76,0.05); }
+  .modal-btn.danger { border-color: rgba(139,58,42,0.4); color: var(--text-dim); }
+  .modal-btn.danger:hover { border-color: var(--accent-bright); color: #e07050; }
+
+  /* ── Settings sections ── */
+  .settings-section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin: 18px 0 14px;
+  }
+  .settings-section-title:first-of-type { margin-top: 4px; }
+
+  /* Difficulty grid */
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .diff-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 6px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .diff-btn:hover { border-color: var(--gold-dim); background: rgba(201,168,76,0.05); }
+  .diff-btn.active { border-color: var(--gold); background: rgba(201,168,76,0.1); color: var(--gold); }
+  .diff-btn[data-val="hard"].active { border-color: #c05030; background: rgba(192,80,48,0.12); color: #e07050; }
+  .diff-btn[data-val="easy"].active { border-color: #50a050; background: rgba(80,160,80,0.1); color: #80d080; }
+  .diff-icon { font-size: 1.2rem; }
+  .diff-name { font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 1px; }
+  .diff-desc { font-size: 0.6rem; color: var(--text-dim); line-height: 1.3; font-style: italic; }
+
+  /* ─── NPC RELATIONS ─── */
+  .relations-block {
+    padding: 8px 12px 10px;
+    border-bottom: 1px solid var(--border);
+    max-height: 220px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .relations-block::-webkit-scrollbar { width: 3px; }
+  .relations-block::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  .relations-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .relations-count {
+    background: var(--parchment-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 5px;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+  }
+
+  .npc-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+    padding: 3px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .npc-row:hover { background: rgba(201,168,76,0.06); }
+
+  /* Flash on change */
+  @keyframes npcFlashUp {
+    0%   { background: rgba(78,192,48,0.22); }
+    100% { background: transparent; }
+  }
+  @keyframes npcFlashDown {
+    0%   { background: rgba(192,48,48,0.22); }
+    100% { background: transparent; }
+  }
+  .npc-row.flash-up   { animation: npcFlashUp   1s ease-out; }
+  .npc-row.flash-down { animation: npcFlashDown 1s ease-out; }
+
+  .npc-mood { font-size: 0.72rem; flex-shrink: 0; }
+  .npc-info { flex: 1; min-width: 0; }
+  .npc-name {
+    font-size: 0.7rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400;
+  }
+  .npc-sub {
+    font-size: 0.57rem;
+    color: var(--text-dim);
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.75;
+    margin-top: 1px;
+  }
+
+  /* Score bar */
+  .npc-score-col { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+  .npc-score-val {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 0;
+    min-width: 22px;
+    text-align: right;
+    transition: color 0.3s;
+  }
+  .npc-score-val.up   { color: #4ec030; }
+  .npc-score-val.down { color: #c03030; }
+  .npc-bar {
+    width: 38px;
+    height: 3px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .npc-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.7s cubic-bezier(.4,0,.2,1), background 0.7s ease;
+  }
+  .npc-fill.ally    { background: linear-gradient(to right, #1a5a20, #4ec030); }
+  .npc-fill.neutral { background: linear-gradient(to right, #4a4a10, #9a9a30); }
+  .npc-fill.hostile { background: linear-gradient(to right, #5a1010, #c03030); }
+
+  /* Delta badge (floating +N / -N) */
+  .npc-delta {
+    position: absolute;
+    right: 4px;
+    top: -10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    animation: deltaPop 2s ease-out forwards;
+  }
+  .npc-delta.pos { color: #4ec030; }
+  .npc-delta.neg { color: #c03030; }
+  @keyframes deltaPop {
+    0%   { opacity: 1; transform: translateY(0); }
+    60%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-14px); }
+  }
+
+  /* NPC detail popup */
+  .npc-popup {
+    display: none;
+    position: fixed;
+    z-index: 500;
+    background: var(--parchment);
+    border: 1px solid var(--gold-dim);
+    padding: 12px 14px;
+    min-width: 200px;
+    max-width: 240px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+    pointer-events: none;
+  }
+  .npc-popup.visible { display: block; }
+  .npc-popup-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .npc-popup-role {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .npc-popup-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .npc-popup-bar {
+    flex: 1;
+    height: 5px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .npc-popup-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .npc-popup-fill.ally    { background: linear-gradient(to right, #1a5a20, #4ec030); }
+  .npc-popup-fill.neutral { background: linear-gradient(to right, #4a4a10, #9a9a30); }
+  .npc-popup-fill.hostile { background: linear-gradient(to right, #5a1010, #c03030); }
+  .npc-popup-score {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    min-width: 28px;
+    text-align: right;
+  }
+  .npc-popup-mood {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    display: inline-block;
+  }
+  .npc-popup-mood.ally    { background: rgba(78,192,48,0.15); color: #4ec030; border: 1px solid rgba(78,192,48,0.3); }
+  .npc-popup-mood.neutral { background: rgba(160,160,48,0.12); color: #aaa830; border: 1px solid rgba(160,160,48,0.25); }
+  .npc-popup-mood.hostile { background: rgba(192,48,48,0.15); color: #c03030; border: 1px solid rgba(192,48,48,0.3); }
+  .npc-popup-note {
+    font-size: 0.66rem;
+    color: var(--text-dim);
+    line-height: 1.45;
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+    font-style: italic;
+  }
+  .npc-popup-place {
+    font-size: 0.62rem;
+    color: var(--gold-dim);
+    margin-top: 4px;
+  }
+
+  /* ─── TRAIT BADGE ─── */
+  .trait-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    color: var(--gold-dim);
+    font-style: italic;
+    padding: 2px 0;
+    border-top: 1px solid var(--border);
+    width: 100%;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* ─── PERSONALITY EFFECT TOAST ─── */
+  @keyframes toastSlide {
+    0%   { opacity: 0; transform: translateY(10px); }
+    15%  { opacity: 1; transform: translateY(0); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .trait-toast {
+    position: fixed;
+    bottom: 80px;
+    right: 24px;
+    background: var(--parchment-light);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    z-index: 300;
+    animation: toastSlide 3.5s forwards;
+    pointer-events: none;
+    max-width: 240px;
+  }
+
+  /* ─── DECORATIVE ─── */
+  .divider {
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 0.9rem;
+    letter-spacing: 8px;
+    margin: 4px 0 20px;
+    opacity: 0.4;
+  }
+
+  /* ─── SIDEBAR TOGGLE ─── */
+  #game-screen.sidebar-hidden {
+    grid-template-columns: 0 1fr;
+  }
+  #game-screen.sidebar-hidden .sidebar {
+    overflow: hidden;
+    border-right: none;
+  }
+  .sidebar-toggle {
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-left: none;
+    color: var(--gold-dim);
+    width: 18px;
+    height: 48px;
+    cursor: pointer;
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    writing-mode: vertical-rl;
+    letter-spacing: 1px;
+  }
+  .sidebar-toggle:hover { color: var(--gold); background: var(--parchment-mid); }
+  #game-screen.sidebar-hidden .sidebar-toggle {
+    left: 0;
+    border-left: 1px solid var(--border);
+    border-right: none;
+  }
+
+  /* ─── QUEST BLOCK ─── */
+  .quest-block {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+  .quest-block.has-quest { display: block; }
+  .quest-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .quest-title {
+    font-size: 0.75rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 2px;
+  }
+  .quest-desc {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* ─── TOKEN COUNTER ─── */
+  .token-bar {
+    padding: 4px 18px 6px;
+    border-bottom: 1px solid var(--border);
+    background: var(--parchment);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .token-bar span { color: var(--gold-dim); }
+  .token-cost { margin-left: auto; }
+  #token-bar { display: none; }
+
+  /* ─── OPENROUTER WARNING ─── */
+  .provider-warn {
+    font-size: 0.75rem;
+    color: #c08030;
+    font-style: italic;
+    margin-top: -14px;
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    border: 1px solid rgba(192,128,48,0.3);
+    background: rgba(192,128,48,0.06);
+    display: none;
+  }
+  .provider-warn.visible { display: block; }
+
+  .btn-newworld {
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    color: var(--ink);
+    font-weight: 700;
+    border: none;
+  }
+  .btn-newworld:hover {
+    opacity: 0.85;
+    background: var(--gold);
+  }
+
+  /* New-world modal specific */
+  #newworld-modal .modal-title { font-size: 1rem; }
+  .nw-slot-preview {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--parchment-mid);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .nw-slot-preview strong { color: var(--gold); }
+  .nw-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .nw-btn {
+    padding: 11px 18px;
+    background: var(--parchment-mid);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .nw-btn:hover { background: var(--parchment-light); }
+  .nw-btn .nw-btn-title { color: var(--gold); font-size: 0.8rem; margin-bottom: 3px; }
+  .nw-btn .nw-btn-desc { color: var(--text-dim); font-size: 0.7rem; }
+  @media (max-width: 700px) {
+    body { overflow: hidden; }
+
+    #game-screen {
+      grid-template-columns: 1fr !important;
+    }
+    #game-screen.sidebar-hidden .sidebar {
+      transform: translateX(-100%);
+    }
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 260px;
+      z-index: 150;
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+      box-shadow: 4px 0 24px rgba(0,0,0,0.6);
+    }
+    #game-screen:not(.sidebar-hidden) .sidebar-overlay {
+      display: block;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 149;
+      background: rgba(0,0,0,0.5);
+    }
+    .main-panel {
+      grid-column: 1;
+    }
+  }
+
+  /* scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent; }
+
+  /* ─── WORLD SLOTS ─── */
+  .slots-section {
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .slots-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .slot-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    margin-bottom: 7px;
+    background: rgba(0,0,0,0.25);
+    transition: border-color 0.2s;
+  }
+  .slot-card:hover { border-color: var(--gold-dim); }
+  .slot-card.empty { opacity: 0.45; }
+  .slot-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .slot-info { flex: 1; min-width: 0; }
+  .slot-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    color: var(--gold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slot-meta {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .slot-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .slot-btn {
+    padding: 4px 9px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .slot-btn:hover { border-color: var(--gold-dim); color: var(--gold); background: rgba(201,168,76,0.05); }
+  .slot-btn.danger:hover { border-color: var(--accent-bright); color: #e07050; }
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="bg-noise"></div>
+
+<!-- ═══════════════ SETUP SCREEN ═══════════════ -->
+<div id="setup-screen">
+  <div class="setup-box">
+    <div class="setup-title">ХРОНИКИ ЭЛЬДОРА</div>
+    <div class="setup-subtitle">Открытый мир · Живая история</div>
+    <div class="divider">✦ ✦ ✦</div>
+
+    <div class="field-label">Провайдер ИИ</div>
+    <select class="field-select" id="ai-provider" onchange="updateProviderHint()">
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="deepseek">DeepSeek</option>
+      <option value="openai">OpenAI (GPT)</option>
+      <option value="openrouter">OpenRouter (Любые модели)</option>
+      <option value="mistral">Mistral AI</option>
+      <option value="groq">Groq</option>
+    </select>
+
+    <div class="field-label">API Ключ</div>
+    <input type="password" class="field-input" id="api-key" placeholder="Вставьте ваш API ключ...">
+    <div class="api-note" id="provider-hint">Ключ начинается с sk-ant-... — получить на console.anthropic.com</div>
+
+    <div class="field-label">Модель</div>
+    <select class="field-select" id="ai-model">
+      <option value="claude-sonnet-4-20250514">Claude Sonnet 4 (рекомендую)</option>
+      <option value="claude-opus-4-20250514">Claude Opus 4 (умнее, медленнее)</option>
+      <option value="claude-haiku-4-5">Claude Haiku (быстрый)</option>
+    </select>
+
+    <div class="field-label">Сеттинг мира</div>
+    <select class="field-select" id="world-setting" onchange="applyThemePreview(this.value); updateClassOptions(this.value)">
+      <option value="fantasy">⚔️ Тёмное фэнтези — Эльдора</option>
+      <option value="highfantasy">🧙 Высокое фэнтези — Эпоха героев</option>
+      <option value="slavic">🌿 Славянское фэнтези — Дремучий лес</option>
+      <option value="gothic">🧛 Готика и вампиры — Проклятые земли</option>
+      <option value="ancient">🏛️ Античность — Рим и Греция</option>
+      <option value="egypt">🏺 Древний Египет — Пески и тайны</option>
+      <option value="samurai">🗡️ Самурайская Япония — Эпоха войн</option>
+      <option value="pirates">⚓ Пираты — Морская воля</option>
+      <option value="western">🤠 Дикий Запад — Граница закона</option>
+      <option value="cyberpunk">🌆 Киберпанк — Неон и тьма</option>
+      <option value="postapoc">🏔️ Постапокалипсис — Пепел цивилизации</option>
+      <option value="zombie">🧟 Зомби-апокалипсис — Выжившие любой ценой</option>
+    </select>
+
+    <div class="field-label">Имя персонажа</div>
+    <input type="text" class="field-input" id="char-name" placeholder="Как вас зовут?">
+
+    <div class="field-label">Класс персонажа</div>
+    <select class="field-select" id="char-class"></select>
+
+    <div class="field-label">Внешность (необязательно)</div>
+    <textarea class="field-input" id="char-appearance" rows="2" placeholder="Высокая брюнетка, зелёные глаза, шрам на щеке..." style="resize:none;line-height:1.5"></textarea>
+
+    <div class="field-label">Характер (необязательно)</div>
+    <textarea class="field-input" id="char-personality" rows="2" placeholder="Скрытная, недоверчивая, но преданная друзьям..." style="resize:none;line-height:1.5"></textarea>
+
+    <button class="btn-start" onclick="startGame()">⚔ НАЧАТЬ ПРИКЛЮЧЕНИЕ ⚔</button>
+    <div class="save-notice">💾 Мир автоматически сохраняется в браузере</div>
+
+    <div class="slots-section" id="setup-slots-section" style="display:none">
+      <div class="slots-title">📚 Вернуться в сохранённый мир</div>
+      <div id="setup-slots-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ GAME SCREEN ═══════════════ -->
+<div id="game-screen">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="char-header">
+      <div class="char-avatar" id="char-avatar">⚔️</div>
+      <div class="char-name" id="display-name">Герой</div>
+      <div class="char-class" id="display-class">Странник</div>
+    </div>
+
+    <div class="stats-block">
+      <div class="stats-title">Характеристики</div>
+      <div class="stat-row" id="row-hp">
+        <div class="stat-label">Здоровье</div>
+        <div class="stat-bar"><div class="stat-fill hp" id="bar-hp" style="width:85%"></div></div>
+        <div class="stat-val" id="val-hp">85/100</div>
+      </div>
+      <div class="stat-row" id="row-mp">
+        <div class="stat-label">Мана</div>
+        <div class="stat-bar"><div class="stat-fill mp" id="bar-mp" style="width:70%"></div></div>
+        <div class="stat-val" id="val-mp">70/100</div>
+      </div>
+      <div class="stat-row" id="row-xp">
+        <div class="stat-label">Опыт</div>
+        <div class="stat-bar"><div class="stat-fill xp" id="bar-xp" style="width:20%"></div></div>
+        <div class="stat-val" id="val-xp">20/100</div>
+      </div>
+    </div>
+
+    <div class="location-block">
+      <div class="location-label">Местоположение</div>
+      <div class="location-name" id="current-location">Неизвестно</div>
+      <div class="location-day" id="day-counter">День 1</div>
+    </div>
+
+    <div class="inventory-block">
+      <div class="inv-label">Инвентарь</div>
+      <div id="inventory-list">
+        <div class="inv-item"><span>•</span> Дорожная сумка</div>
+        <div class="inv-item"><span>•</span> Кинжал</div>
+        <div class="inv-item"><span>•</span> 15 золотых монет</div>
+        <div class="inv-item"><span>•</span> Факел</div>
+        <div class="inv-item"><span>•</span> Хлеб и сыр</div>
+      </div>
+    </div>
+
+    <div class="quest-block" id="quest-block">
+      <div class="quest-label">🎯 Активный квест</div>
+      <div class="quest-title" id="quest-title"></div>
+      <div class="quest-desc" id="quest-desc"></div>
+    </div>
+
+    <div class="relations-block" id="relations-block" style="display:none">
+      <div class="relations-title">
+        Отношения NPC
+        <span class="relations-count" id="npc-count">0</span>
+      </div>
+      <div id="npc-list"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-small" onclick="saveGame()" title="Сохранить">💾</button>
+      <button class="btn-small" onclick="openSettings()" title="Настройки">⚙</button>
+      <button class="btn-small" onclick="loadGame()" title="Загрузить">📂</button>
+      <button class="btn-small" onclick="clearLog()" title="Очистить лог">🗑</button>
+      <button class="btn-small btn-newworld" onclick="newWorldConfirm()" title="Новый мир — текущий сохранится в слот">🌍+</button>
+    </div>
+  </div>
+
+  <!-- Mobile overlay to close sidebar -->
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- ═══════════════ NEW WORLD MODAL ═══════════════ -->
+<div class="modal-overlay" id="newworld-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeNewWorldModal()">✕</button>
+    <div class="modal-title">🌍 НОВЫЙ МИР</div>
+
+    <div class="nw-slot-preview" id="nw-current-preview">
+      <!-- filled by JS -->
+    </div>
+
+    <div class="api-note" style="margin-bottom:16px">
+      Текущий мир будет сохранён в слот. API-ключ и провайдер останутся — менять не придётся.
+    </div>
+
+    <div class="nw-actions">
+      <button class="nw-btn" onclick="doNewWorld('keep')">
+        <div class="nw-btn-title">🔑 Оставить тот же ключ и провайдер</div>
+        <div class="nw-btn-desc">Сразу перейти к созданию нового персонажа</div>
+      </button>
+      <button class="nw-btn" onclick="doNewWorld('full')">
+        <div class="nw-btn-title">⚙ Начать полностью с нуля</div>
+        <div class="nw-btn-desc">Сбросить всё — ключ, провайдера, персонажа</div>
+      </button>
+    </div>
+
+    <div class="slots-section" style="margin-top:24px">
+      <div class="slots-title">📚 Сохранённые миры — вернуться</div>
+      <div id="nw-slots-list"></div>
+    </div>
+  </div>
+</div>
+
+  <!-- MAIN PANEL -->
+  <div class="main-panel">
+    <div class="top-bar">
+      <button class="btn-settings" onclick="toggleSidebar()" id="sidebar-btn" title="Скрыть/показать панель">☰</button>
+      <div class="game-title-small">ХРОНИКИ ЭЛЬДОРА</div>
+      <div class="weather-badge" id="weather-badge">🌙 Ночь</div>
+      <button class="btn-settings" onclick="openSettings()">Настройки</button>
+    </div>
+    <div class="token-bar" id="token-bar">
+      Токены сессии: <span id="tok-in">0</span> вх / <span id="tok-out">0</span> исх
+      <span class="token-cost" id="tok-cost"></span>
+    </div>
+
+    <div class="story-log" id="story-log">
+      <div class="typing-indicator" id="typing">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+        Нарратор думает...
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="input-hint">Напишите своё действие или слова — нарратор ответит на всё.</div>
+      <div class="input-row">
+        <textarea
+          class="action-input"
+          id="player-input"
+          placeholder="Я осматриваю таверну и подхожу к бармену..."
+          rows="2"
+          onkeydown="handleKey(event)"
+        ></textarea>
+        <button class="btn-send" id="btn-send" onclick="sendAction()">Действовать</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SETTINGS MODAL ═══════════════ -->
+<div class="modal-overlay" id="settings-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSettings()">✕</button>
+    <div class="modal-title">⚙ НАСТРОЙКИ МИРА</div>
+
+    <!-- ── GAMEPLAY ── -->
+    <div class="settings-section-title">🎮 Геймплей</div>
+
+    <div class="field-label">Сложность мира</div>
+    <div class="api-note" style="margin-top:-4px;margin-bottom:10px">Влияет на сюжет, поведение NPC, предательства и тон нарратора — не только на урон в бою</div>
+    <div class="diff-grid" id="diff-grid">
+      <button class="diff-btn" data-val="easy" onclick="selectDiff('easy')">
+        <span class="diff-icon">🌿</span>
+        <span class="diff-name">Лёгкая</span>
+        <span class="diff-desc">NPC помогают, союзники верны, удача улыбается. Второй шанс всегда найдётся</span>
+      </button>
+      <button class="diff-btn active" data-val="normal" onclick="selectDiff('normal')">
+        <span class="diff-icon">⚔️</span>
+        <span class="diff-name">Средняя</span>
+        <span class="diff-desc">Моральные дилеммы, непростые выборы. Союзники могут подвести при веской причине</span>
+      </button>
+      <button class="diff-btn" data-val="hard" onclick="selectDiff('hard')">
+        <span class="diff-icon">💀</span>
+        <span class="diff-name">Хардкор</span>
+        <span class="diff-desc">Предательства — норма. NPC лгут. Каждый план может рухнуть. Мир не на вашей стороне</span>
+      </button>
+    </div>
+
+    <div class="field-label" style="margin-top:14px">Стиль повествования</div>
+    <select class="field-select" id="s-narrative">
+      <option value="action">⚡ Экшн — больше боёв и динамики</option>
+      <option value="balanced" selected>⚖️ Сбалансированный — всего поровну</option>
+      <option value="roleplay">🎭 Ролевой — диалоги, интриги, моральные дилеммы</option>
+    </select>
+
+    <div class="field-label">Длина ответов нарратора</div>
+    <select class="field-select" id="s-length">
+      <option value="short">📄 Короткие — быстрый темп, 80-130 слов</option>
+      <option value="medium" selected>📖 Средние — атмосферно, 150-250 слов</option>
+      <option value="long">📚 Длинные — глубокое погружение, 280-400 слов</option>
+    </select>
+
+    <!-- ── WORLD ── -->
+    <div class="settings-section-title">🌍 Мир</div>
+
+    <div class="field-label">Сеттинг / Тема мира</div>
+    <select class="field-select" id="s-theme" onchange="applyTheme(this.value)">
+      <option value="fantasy">⚔️ Тёмное фэнтези</option>
+      <option value="highfantasy">🧙 Высокое фэнтези</option>
+      <option value="slavic">🌿 Славянское фэнтези</option>
+      <option value="gothic">🧛 Готика / Вампиры</option>
+      <option value="ancient">🏛️ Античность</option>
+      <option value="egypt">🏺 Древний Египет</option>
+      <option value="samurai">🗡️ Самурайская Япония</option>
+      <option value="pirates">⚓ Пираты</option>
+      <option value="western">🤠 Дикий Запад</option>
+      <option value="cyberpunk">🌆 Киберпанк</option>
+      <option value="postapoc">🏔️ Постапокалипсис</option>
+      <option value="zombie">🧟 Зомби-апокалипсис</option>
+    </select>
+
+    <!-- ── AI ── -->
+    <div class="settings-section-title">🤖 Модель ИИ</div>
+
+    <div class="field-label">Провайдер ИИ</div>
+    <select class="field-select" id="s-provider" onchange="updateModelOptions()">
+      <option value="anthropic">Anthropic (Claude)</option>
+      <option value="deepseek">DeepSeek</option>
+      <option value="openai">OpenAI (GPT)</option>
+      <option value="openrouter">OpenRouter</option>
+      <option value="mistral">Mistral AI</option>
+      <option value="groq">Groq</option>
+    </select>
+    <div class="provider-warn" id="openrouter-warn">
+      ⚠ OpenRouter может работать медленно на бесплатных моделях. Введите точное название модели ниже или выберите из списка.
+    </div>
+
+    <div class="field-label">API Ключ</div>
+    <input type="password" class="field-input" id="s-api-key" placeholder="Ваш API ключ...">
+
+    <div class="field-label">Модель</div>
+    <input type="text" class="field-input" id="s-model" placeholder="Название модели...">
+    <div class="api-note" id="s-model-hint" style="margin-top:-14px;margin-bottom:14px"></div>
+
+    <!-- ── TOKEN LIMITS ── -->
+    <div class="settings-section-title">🪙 Лимиты токенов</div>
+    <div class="api-note" style="margin-bottom:12px">Игра остановится и предупредит, когда лимит будет достигнут. 0 = без лимита.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+      <div>
+        <div class="field-label">Вход (input)</div>
+        <input type="number" class="field-input" id="s-limit-in" placeholder="0" min="0" step="1000" style="margin-bottom:0">
+      </div>
+      <div>
+        <div class="field-label">Выход (output)</div>
+        <input type="number" class="field-input" id="s-limit-out" placeholder="0" min="0" step="1000" style="margin-bottom:0">
+      </div>
+    </div>
+    <div id="tok-limit-status" style="font-size:0.78rem;color:var(--text-dim);font-style:italic;margin-bottom:16px;margin-top:-8px"></div>
+
+    <!-- ── ACTIONS ── -->
+    <div class="settings-section-title">💾 Данные</div>
+
+    <button class="modal-btn" onclick="applySettings()">✔ Применить настройки</button>
+    <button class="modal-btn" onclick="saveGame()">💾 Сохранить игру сейчас</button>
+    <button class="modal-btn" onclick="exportCharacter()">🧑 Экспорт персонажа</button>
+    <button class="modal-btn danger" onclick="exportSave()">📤 Экспорт сохранения</button>
+    <button class="modal-btn danger" onclick="importSave()">📥 Импорт сохранения</button>
+    <button class="modal-btn danger" onclick="confirmReset()">🗑 Начать заново</button>
+
+    <div class="slots-section">
+      <div class="slots-title">📚 Слоты миров — вернуться в прошлое приключение</div>
+      <div id="slots-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const SAVE_KEY = 'eldora_rpg_save_v4';
+const SLOTS_KEY = 'eldora_world_slots_v1';
+const MAX_SLOTS = 5;
+
+// ══════════════════════════════════════
+// WORLD SLOTS SYSTEM
+// ══════════════════════════════════════
+const themeEmojis = {
+  fantasy:'⚔️', highfantasy:'🧙', slavic:'🌿', gothic:'🧛', ancient:'🏛️',
+  egypt:'🏺', samurai:'🗡️', pirates:'⚓', western:'🤠', cyberpunk:'🌆', postapoc:'🏔️', zombie:'🧟'
+};
+const themeLabels = {
+  fantasy:'Тёмное фэнтези', highfantasy:'Высокое фэнтези', slavic:'Славянское фэнтези',
+  gothic:'Готика', ancient:'Античность', egypt:'Древний Египет', samurai:'Япония',
+  pirates:'Пираты', western:'Дикий Запад', cyberpunk:'Киберпанк', postapoc:'Постапокалипсис',
+  zombie:'Зомби-апокалипсис'
+};
+
+function loadSlots() {
+  try { return JSON.parse(localStorage.getItem(SLOTS_KEY)) || []; }
+  catch(e) { return []; }
+}
+
+function saveSlots(slots) {
+  localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+}
+
+function saveWorldToSlot(stateSnapshot) {
+  const slots = loadSlots();
+  // Don't duplicate: if same theme+charName already has a slot, update it
+  const existing = slots.findIndex(s => s.worldTheme === stateSnapshot.worldTheme && s.charName === stateSnapshot.charName);
+  const entry = {
+    worldTheme: stateSnapshot.worldTheme,
+    charName: stateSnapshot.charName,
+    charClass: stateSnapshot.charClass,
+    charEmoji: stateSnapshot.charEmoji,
+    location: stateSnapshot.location,
+    level: stateSnapshot.level,
+    day: stateSnapshot.day,
+    savedAt: Date.now(),
+    snapshot: { ...stateSnapshot, apiKey: btoa(stateSnapshot.apiKey) }
+  };
+  if (existing !== -1) {
+    slots[existing] = entry;
+  } else {
+    slots.unshift(entry);
+    if (slots.length > MAX_SLOTS) slots.length = MAX_SLOTS;
+  }
+  saveSlots(slots);
+}
+
+function restoreFromSlot(index) {
+  const slots = loadSlots();
+  const entry = slots[index];
+  if (!entry) return;
+  if (!confirm(`Загрузить мир «${themeLabels[entry.worldTheme] || entry.worldTheme}»?\nПерсонаж: ${entry.charName} (${entry.charClass}), Ур.${entry.level}, День ${entry.day}.\n\nТекущий мир будет сохранён в слот перед переключением.`)) return;
+
+  // Save current world first
+  saveWorldToSlot({ ...gameState });
+
+  // Restore snapshot
+  const snap = { ...entry.snapshot };
+  snap.apiKey = atob(snap.apiKey);
+  Object.assign(gameState, snap);
+  if (!gameState.npcs) gameState.npcs = {};
+  if (!gameState.historySummary) gameState.historySummary = '';
+
+  applyTheme(gameState.worldTheme || 'fantasy');
+  updateUI();
+  rebuildLog();
+  addToLog({ type: 'system', text: `🌍 Возвращение в мир «${themeLabels[gameState.worldTheme]}». ${gameState.location}. День ${gameState.day}.` });
+  autoSave();
+  renderSlots();
+  closeSettings();
+}
+
+function deleteSlot(index) {
+  if (!confirm('Удалить этот слот? Действие необратимо.')) return;
+  const slots = loadSlots();
+  slots.splice(index, 1);
+  saveSlots(slots);
+  renderSlots();
+}
+
+function renderSlots() {
+  const container = document.getElementById('slots-list');
+  if (!container) return;
+  const slots = loadSlots();
+
+  if (slots.length === 0) {
+    container.innerHTML = `<div class="slot-card empty"><div class="slot-icon">📭</div><div class="slot-info"><div class="slot-name">Нет сохранённых миров</div><div class="slot-meta">Слоты заполняются автоматически при смене мира</div></div></div>`;
+    return;
+  }
+
+  container.innerHTML = slots.map((s, i) => {
+    const emoji = themeEmojis[s.worldTheme] || '🌍';
+    const label = themeLabels[s.worldTheme] || s.worldTheme;
+    const date = new Date(s.savedAt).toLocaleDateString('ru-RU', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+    const isCurrent = s.worldTheme === gameState.worldTheme && s.charName === gameState.charName;
+    return `<div class="slot-card${isCurrent ? ' empty' : ''}">
+      <div class="slot-icon">${s.charEmoji || emoji}</div>
+      <div class="slot-info">
+        <div class="slot-name">${s.charName} · ${label}${isCurrent ? ' (текущий)' : ''}</div>
+        <div class="slot-meta">${s.charClass} · Ур.${s.level} · День ${s.day} · ${s.location.split(',')[0]}</div>
+        <div class="slot-meta" style="opacity:0.6">${date}</div>
+      </div>
+      <div class="slot-actions">
+        ${!isCurrent ? `<button class="slot-btn" onclick="restoreFromSlot(${i})">↩ Войти</button>` : ''}
+        <button class="slot-btn danger" onclick="deleteSlot(${i})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+let gameState = {
+  provider: 'anthropic',
+  apiKey: '',
+  model: 'claude-sonnet-4-20250514',
+  worldTheme: 'fantasy',
+  difficulty: 'normal',       // 'easy' | 'normal' | 'hard'
+  narrativeStyle: 'balanced', // 'action' | 'balanced' | 'roleplay'
+  responseLength: 'medium',   // 'short' | 'medium' | 'long'
+  charName: 'Герой',
+  charClass: 'Странник',
+  charEmoji: '⚔️',
+  charAppearance: '',
+  charPersonality: '',
+  hp: 85, hpMax: 100,
+  mp: 70, mpMax: 100,
+  xp: 20, xpMax: 100,
+  level: 1,
+  day: 1,
+  weather: '🌙 Ночь',
+  location: 'Таверна "Золотой Дракон"',
+  inventory: ['Дорожная сумка', 'Кинжал', '15 золотых монет', 'Факел', 'Хлеб и сыр'],
+  npcs: {},         // { "Бармен Толстяк": { mood: 'neutral', score: 50, role:'', lastSeen:'', notes:'' } }
+  history: [],
+  historySummary: '', // compressed older history
+  log: [],
+  quest: null,       // { title, desc } — active quest
+  tokensIn: 0,
+  tokensOut: 0,
+  limitIn: 0,    // 0 = без лимита
+  limitOut: 0,   // 0 = без лимита
+  sidebarHidden: false,
+};
+
+// ══════════════════════════════════════
+// CLASSES PER WORLD
+// ══════════════════════════════════════
+const themeClasses = {
+  fantasy: [
+    { name: 'Странник',  emoji: '⚔️',  desc: 'Свободный боец, мастер выживания' },
+    { name: 'Маг',       emoji: '🔮',  desc: 'Повелитель тёмных чар и стихий' },
+    { name: 'Следопыт',  emoji: '🏹',  desc: 'Охотник и разведчик дремучих лесов' },
+    { name: 'Вор',       emoji: '🗡️',  desc: 'Тень и хитрость, мастер замков' },
+    { name: 'Жрец',      emoji: '✨',  desc: 'Слуга богов, свет и исцеление' },
+    { name: 'Паладин',   emoji: '🛡️',  desc: 'Непреклонный меч во имя веры' },
+  ],
+  highfantasy: [
+    { name: 'Рыцарь',    emoji: '🛡️',  desc: 'Благородный воин великих королевств' },
+    { name: 'Волшебник', emoji: '🧙',  desc: 'Хранитель древних заклинаний' },
+    { name: 'Лучник',    emoji: '🏹',  desc: 'Эльфийский стрелок непревзойдённой точности' },
+    { name: 'Бард',      emoji: '🎶',  desc: 'Певец героев, чьи слова меняют судьбы' },
+    { name: 'Друид',     emoji: '🌿',  desc: 'Голос леса и живой природы' },
+    { name: 'Паладин',   emoji: '⚔️',  desc: 'Священный воин Света против Тьмы' },
+  ],
+  slavic: [
+    { name: 'Богатырь',  emoji: '⚔️',  desc: 'Могучий защитник земли русской' },
+    { name: 'Ведунья',   emoji: '🌙',  desc: 'Знахарка трав, духов и тайных слов' },
+    { name: 'Охотник',   emoji: '🏹',  desc: 'Следопыт дремучих лесов и болот' },
+    { name: 'Скоморох',  emoji: '🎭',  desc: 'Хитрец и плут, друг нечисти и людей' },
+    { name: 'Волхв',     emoji: '🔥',  desc: 'Служитель древних богов и огня' },
+    { name: 'Берсерк',   emoji: '🐺',  desc: 'Оборотень, неистовый в бою' },
+  ],
+  gothic: [
+    { name: 'Охотник на нечисть', emoji: '✝️', desc: 'Беспощадный истребитель тварей тьмы' },
+    { name: 'Вампир',    emoji: '🧛',  desc: 'Бессмертный повелитель ночи' },
+    { name: 'Некромант', emoji: '💀',  desc: 'Говорящий с мёртвыми и правящий ими' },
+    { name: 'Инквизитор',emoji: '🕯️',  desc: 'Карающая длань церкви во тьме' },
+    { name: 'Алхимик',   emoji: '⚗️',  desc: 'Варит зелья и чинит серебряные пули' },
+    { name: 'Призрак',   emoji: '👻',  desc: 'Душа без покоя, прикованная к миру живых' },
+  ],
+  ancient: [
+    { name: 'Легионер',  emoji: '🛡️',  desc: 'Закалённый воин римских легионов' },
+    { name: 'Жрец',      emoji: '🏺',  desc: 'Голос богов Олимпа среди смертных' },
+    { name: 'Гладиатор', emoji: '⚔️',  desc: 'Боец арены, живущий ради крови' },
+    { name: 'Философ',   emoji: '📜',  desc: 'Мудрец, чьё слово острее меча' },
+    { name: 'Центурион', emoji: '🦅',  desc: 'Командир сотни, опора империи' },
+    { name: 'Оракул',    emoji: '🌀',  desc: 'Видящий нити судьбы и воли богов' },
+  ],
+  egypt: [
+    { name: 'Жрец Ра',   emoji: '☀️',  desc: 'Служитель солнечного бога и хранитель тайн' },
+    { name: 'Воин-фараон',emoji: '⚔️', desc: 'Боевой командир под знаменем фараона' },
+    { name: 'Бальзамировщик', emoji: '🪬', desc: 'Знаток смерти и тайных ритуалов' },
+    { name: 'Писец',     emoji: '📜',  desc: 'Хранитель знаний и магии иероглифов' },
+    { name: 'Разведчик', emoji: '🏹',  desc: 'Лёгкий лучник пустынных экспедиций' },
+    { name: 'Чародей',   emoji: '🌙',  desc: 'Повелитель египетской тёмной магии' },
+  ],
+  samurai: [
+    { name: 'Самурай',   emoji: '🗡️',  desc: 'Воин чести, живущий по кодексу бусидо' },
+    { name: 'Ниндзя',    emoji: '🥷',  desc: 'Тень в ночи, мастер скрытых убийств' },
+    { name: 'Онмёдзи',   emoji: '🔮',  desc: 'Маг духов и повелитель ками' },
+    { name: 'Монах',     emoji: '🪷',  desc: 'Мастер боевых искусств и медитации' },
+    { name: 'Ронин',     emoji: '⚔️',  desc: 'Самурай без господина — опасный и свободный' },
+    { name: 'Торговец',  emoji: '🏮',  desc: 'Хитрый купец, знающий цену всему' },
+  ],
+  pirates: [
+    { name: 'Капитан',   emoji: '🏴‍☠️', desc: 'Правит морем и командой железной волей' },
+    { name: 'Боцман',    emoji: '⚓',  desc: 'Крепкий как дуб, верный как компас' },
+    { name: 'Навигатор', emoji: '🗺️',  desc: 'Читает звёзды и карты лучше всех' },
+    { name: 'Контрабандист', emoji: '🗡️', desc: 'Тайные сделки и быстрые ноги' },
+    { name: 'Пушкарь',  emoji: '💣',  desc: 'Мастер пушек и взрывчатки на борту' },
+    { name: 'Лекарь',   emoji: '⚗️',  desc: 'Латает раны ромом и иглой' },
+  ],
+  western: [
+    { name: 'Стрелок',   emoji: '🔫',  desc: 'Быстрая рука и холодный глаз' },
+    { name: 'Шериф',     emoji: '⭐',  desc: 'Закон и порядок на диком фронтире' },
+    { name: 'Бандит',    emoji: '🤠',  desc: 'Живёт вне закона, умирает по своим правилам' },
+    { name: 'Следопыт',  emoji: '🦅',  desc: 'Читает следы и знает каждый каньон' },
+    { name: 'Авантюрист',emoji: '🃏',  desc: 'Карточный игрок и мастер интриг' },
+    { name: 'Доктор',    emoji: '💊',  desc: 'Лечит пули виски и скальпелем' },
+  ],
+  cyberpunk: [
+    { name: 'Нетраннер', emoji: '💻',  desc: 'Хакер, взламывающий сознание и системы' },
+    { name: 'Стрит-солдат', emoji: '🔫', desc: 'Боец улиц с хромированными руками' },
+    { name: 'Техник',    emoji: '🔧',  desc: 'Чинит всё — от дронов до нейроимплантов' },
+    { name: 'Корп-шпион',emoji: '🕵️',  desc: 'Двойной агент в мире корпораций' },
+    { name: 'Медиа',     emoji: '📡',  desc: 'Охотник за правдой в мире лжи' },
+    { name: 'Фиксер',    emoji: '🤝',  desc: 'Находит людей, контракты и выходы' },
+  ],
+  postapoc: [
+    { name: 'Мародёр',   emoji: '🪖',  desc: 'Выживает там, где другие сдались' },
+    { name: 'Механик',   emoji: '🔧',  desc: 'Собирает оружие из металлолома' },
+    { name: 'Медик',     emoji: '💉',  desc: 'Спасает жизни подручными средствами' },
+    { name: 'Снайпер',   emoji: '🎯',  desc: 'Один выстрел — одна жизнь' },
+    { name: 'Дипломат',  emoji: '🤝',  desc: 'Договаривается с бандами и кланами' },
+    { name: 'Мутант',    emoji: '☢️',  desc: 'Изменён радиацией — сильнее и страшнее' },
+  ],
+  zombie: [
+    { name: 'Выживальщик',  emoji: '🪖',  desc: 'Опытный охотник, знает повадки заражённых' },
+    { name: 'Бывший военный', emoji: '🔫', desc: 'Дисциплина и огневая мощь — его инструменты' },
+    { name: 'Врач',          emoji: '🩺',  desc: 'Исцеляет раны и изучает вирус зомби' },
+    { name: 'Инженер',       emoji: '🔧',  desc: 'Строит укрепления и самодельные ловушки' },
+    { name: 'Разведчик',     emoji: '🏃',  desc: 'Быстрый и тихий, видит опасность первым' },
+    { name: 'Лидер группы',  emoji: '📢',  desc: 'Объединяет выживших и принимает решения' },
+  ],
+};
+
+// ══════════════════════════════════════
+// WORLD DEFAULTS (location, inventory, stats)
+// ══════════════════════════════════════
+const worldDefaults = {
+  fantasy:     { location: 'Таверна "Золотой Дракон", город Кирен', weather: '🌙 Ночь' },
+  highfantasy: { location: 'Порт Митрандаль, Эльфийский квартал', weather: '🌤️ Утро' },
+  slavic:      { location: 'Опушка Чернолесья, у деревни', weather: '🌫️ Туман' },
+  gothic:      { location: 'Город Вальхайм, у ворот', weather: '🌑 Полночь' },
+  ancient:     { location: 'Агора Тароса, торговый квартал', weather: '☀️ Полдень' },
+  egypt:       { location: 'Врата Мемфиса, рынок пряностей', weather: '🔥 Зной' },
+  samurai:     { location: 'Замковый город Курама, главная улица', weather: '🌸 Рассвет' },
+  pirates:     { location: 'Таверна "Ржавый Якорь", Порто-Сангре', weather: '🌊 Шторм' },
+  western:     { location: 'Салун "Золотая подкова", Дедвуд-Крик', weather: '🌵 Зной' },
+  cyberpunk:   { location: 'Бар "Статический Шум", нижний ярус Нова-Крипт', weather: '🌧️ Кислотный дождь' },
+  postapoc:    { location: 'Торговый бункер "Последний шанс", пустоши', weather: '☢️ Радиоактивный туман' },
+  zombie:      { location: 'Торговый центр "Меркурий", 3-й этаж, баррикады', weather: '🌧️ Серый дождь' },
+};
+
+// Starting inventories per world theme, adjusted by class
+const worldInventories = {
+  fantasy:     ['Дорожная сумка', 'Кинжал', '15 монет', 'Факел', 'Хлеб и сыр'],
+  highfantasy: ['Рыцарский плащ', 'Длинный меч', '20 монет', 'Свиток заклинания', 'Зелье лечения'],
+  slavic:      ['Холщовая котомка', 'Нож-засапожник', 'Пучок трав-оберег', '5 монет', 'Хлеб'],
+  gothic:      ['Чёрный плащ', 'Распятие из серебра', 'Фляга со святой водой', '10 монет', 'Свеча'],
+  ancient:     ['Туника', 'Короткий гладий', '30 денариев', 'Кувшин с вином', 'Жертвенная монета'],
+  egypt:       ['Льняные одеяния', 'Кхопеш', '20 дебенов', 'Амулет Анха', 'Папирусный свиток'],
+  samurai:     ['Кимоно', 'Вакидзаси', '15 рё', 'Онигири ×2', 'Талисман удачи'],
+  pirates:     ['Потрёпанный камзол', 'Кортик', 'Пистоль ×1 заряд', '10 реалов', 'Фляга рома'],
+  western:     ['Пыльный плащ', 'Кольт ×6 патронов', '5 долларов', 'Фляга воды', 'Вяленое мясо'],
+  cyberpunk:   ['Синтетическая куртка', 'Нож-выкидуха', '500 кредитов', 'Нейролинк (старый)', 'Энергетик'],
+  postapoc:    ['Армейский рюкзак', 'Ржавый пистолет ×3 патрона', '2 крышки', 'Противогаз', 'Консерва'],
+  zombie:      ['Рюкзак с припасами', 'Бита с гвоздями', 'Нож', 'Тушёнка ×2', 'Аптечка ×1 бинт', 'Зажигалка'],
+};
+
+// Class-specific stat modifiers and bonus item
+const classStatMods = {
+  // fantasy
+  'Странник':   { hp: 85, mp: 40, bonus: null },
+  'Маг':        { hp: 60, mp: 100, bonus: 'Гримуар заклинаний' },
+  'Следопыт':   { hp: 75, mp: 50, bonus: 'Колчан со стрелами' },
+  'Вор':        { hp: 70, mp: 45, bonus: 'Набор отмычек' },
+  'Жрец':       { hp: 70, mp: 90, bonus: 'Священный символ' },
+  'Паладин':    { hp: 95, mp: 60, bonus: 'Щит с гербом' },
+  // highfantasy
+  'Рыцарь':     { hp: 100, mp: 30, bonus: 'Стальные латы' },
+  'Волшебник':  { hp: 55, mp: 110, bonus: 'Магический посох' },
+  'Лучник':     { hp: 75, mp: 55, bonus: 'Эльфийский лук' },
+  'Бард':       { hp: 65, mp: 70, bonus: 'Лютня' },
+  'Друид':      { hp: 70, mp: 85, bonus: 'Друидский посох' },
+  // slavic
+  'Богатырь':   { hp: 110, mp: 20, bonus: 'Булава' },
+  'Ведунья':    { hp: 60, mp: 100, bonus: 'Мешочек с рунами' },
+  'Охотник':    { hp: 80, mp: 40, bonus: 'Самострел' },
+  'Скоморох':   { hp: 65, mp: 60, bonus: 'Игральные кости' },
+  'Волхв':      { hp: 60, mp: 110, bonus: 'Жезл из дуба' },
+  'Берсерк':    { hp: 105, mp: 25, bonus: 'Боевой топор' },
+  // gothic
+  'Охотник на нечисть': { hp: 90, mp: 40, bonus: 'Серебряный болт' },
+  'Вампир':     { hp: 80, mp: 90, bonus: 'Кольцо тьмы' },
+  'Некромант':  { hp: 55, mp: 110, bonus: 'Кость мертвеца' },
+  'Инквизитор': { hp: 85, mp: 50, bonus: 'Томик инквизиции' },
+  'Алхимик':    { hp: 65, mp: 65, bonus: 'Набор реагентов' },
+  'Призрак':    { hp: 50, mp: 100, bonus: null },
+  // ancient
+  'Легионер':   { hp: 95, mp: 25, bonus: 'Щит-скутум' },
+  'Жрец':       { hp: 65, mp: 90, bonus: 'Венок из лавра' },
+  'Гладиатор':  { hp: 105, mp: 20, bonus: 'Сеть гладиатора' },
+  'Философ':    { hp: 60, mp: 70, bonus: 'Свиток Аристотеля' },
+  'Центурион':  { hp: 100, mp: 30, bonus: 'Знамя центурии' },
+  'Оракул':     { hp: 55, mp: 110, bonus: 'Кристалл пророчества' },
+  // egypt
+  'Жрец Ра':    { hp: 65, mp: 100, bonus: 'Посох Ра' },
+  'Воин-фараон':{ hp: 100, mp: 30, bonus: 'Колесничный лук' },
+  'Бальзамировщик': { hp: 70, mp: 75, bonus: 'Банка с внутренностями' },
+  'Писец':      { hp: 60, mp: 80, bonus: 'Набор для письма' },
+  'Разведчик':  { hp: 80, mp: 40, bonus: 'Карта пустыни' },
+  'Чародей':    { hp: 60, mp: 105, bonus: 'Папирус заклинаний' },
+  // samurai
+  'Самурай':    { hp: 90, mp: 45, bonus: 'Катана' },
+  'Ниндзя':     { hp: 75, mp: 60, bonus: 'Сюрикены (5 шт.)' },
+  'Онмёдзи':    { hp: 60, mp: 105, bonus: 'Бумажные талисманы' },
+  'Монах':      { hp: 85, mp: 70, bonus: 'Чётки' },
+  'Ронин':      { hp: 85, mp: 35, bonus: 'Потрёпанная катана' },
+  'Торговец':   { hp: 65, mp: 55, bonus: '50 рё (торговый капитал)' },
+  // pirates
+  'Капитан':    { hp: 85, mp: 50, bonus: 'Подзорная труба' },
+  'Боцман':     { hp: 100, mp: 25, bonus: 'Абордажный крюк' },
+  'Навигатор':  { hp: 70, mp: 55, bonus: 'Секстант' },
+  'Контрабандист': { hp: 75, mp: 50, bonus: 'Тайник с товаром' },
+  'Пушкарь':    { hp: 90, mp: 30, bonus: 'Порох (запас)' },
+  'Лекарь':     { hp: 70, mp: 70, bonus: 'Хирургические инструменты' },
+  // western
+  'Стрелок':    { hp: 80, mp: 35, bonus: 'Второй кольт' },
+  'Шериф':      { hp: 85, mp: 40, bonus: 'Жетон шерифа' },
+  'Бандит':     { hp: 90, mp: 30, bonus: 'Маска налётчика' },
+  'Следопыт':   { hp: 80, mp: 45, bonus: 'Охотничья ловушка' },
+  'Авантюрист': { hp: 70, mp: 55, bonus: 'Колода карт (меченая)' },
+  'Доктор':     { hp: 70, mp: 65, bonus: 'Медицинская сумка' },
+  // cyberpunk
+  'Нетраннер':  { hp: 65, mp: 110, bonus: 'Взломщик ICE' },
+  'Стрит-солдат': { hp: 100, mp: 30, bonus: 'Хромированный протез-кулак' },
+  'Техник':     { hp: 80, mp: 55, bonus: 'Набор инструментов' },
+  'Корп-шпион': { hp: 75, mp: 65, bonus: 'Поддельное ID корпорации' },
+  'Медиа':      { hp: 70, mp: 60, bonus: 'Нейрокамера' },
+  'Фиксер':     { hp: 80, mp: 50, bonus: 'Зашифрованный коммлинк' },
+  // postapoc
+  'Мародёр':    { hp: 90, mp: 30, bonus: 'Карта тайников' },
+  'Механик':    { hp: 85, mp: 40, bonus: 'Сварочный аппарат' },
+  'Медик':      { hp: 75, mp: 65, bonus: 'Набор антибиотиков' },
+  'Снайпер':    { hp: 80, mp: 35, bonus: 'Снайперская винтовка (5 патронов)' },
+  'Дипломат':   { hp: 70, mp: 70, bonus: 'Охранная грамота клана' },
+  'Мутант':     { hp: 115, mp: 20, bonus: null },
+  // zombie
+  'Выживальщик':    { hp: 85, mp: 40, bonus: 'Самодельная граната' },
+  'Бывший военный': { hp: 100, mp: 30, bonus: 'Пистолет (8 патронов)' },
+  'Врач':           { hp: 70, mp: 75, bonus: 'Хирургический набор' },
+  'Инженер':        { hp: 80, mp: 55, bonus: 'Инструментарий (верстак в рюкзаке)' },
+  'Разведчик':      { hp: 75, mp: 50, bonus: 'Бинокль' },
+  'Лидер группы':   { hp: 85, mp: 60, bonus: 'Рация (рабочая)' },
+};
+
+function getWorldStartState(theme, className) {
+  const wd = worldDefaults[theme] || worldDefaults.fantasy;
+  const baseInv = [...(worldInventories[theme] || worldInventories.fantasy)];
+  const mod = classStatMods[className] || { hp: 80, mp: 60, bonus: null };
+  if (mod.bonus && !baseInv.includes(mod.bonus)) baseInv.push(mod.bonus);
+  return {
+    location: wd.location,
+    weather: wd.weather,
+    hp: mod.hp,
+    hpMax: mod.hp,
+    mp: mod.mp,
+    mpMax: mod.mp,
+    inventory: baseInv,
+  };
+}
+
+// Build flat emoji lookup from all classes
+function getClassEmoji(className) {
+  for (const classes of Object.values(themeClasses)) {
+    const found = classes.find(c => c.name === className);
+    if (found) return found.emoji;
+  }
+  return '⚔️';
+}
+
+function updateClassOptions(theme) {
+  const sel = document.getElementById('char-class');
+  if (!sel) return;
+  const classes = themeClasses[theme] || themeClasses.fantasy;
+  sel.innerHTML = classes.map(c =>
+    `<option value="${c.name}">${c.emoji} ${c.name} — ${c.desc}</option>`
+  ).join('');
+}
+
+// ══════════════════════════════════════
+// THEMES
+// ══════════════════════════════════════
+const themeNames = {
+  fantasy:  '⚔️ Тёмное фэнтези',
+  cyberpunk:'🌆 Киберпанк',
+  egypt:    '🏺 Древний Египет',
+  pirates:  '⚓ Пираты',
+  zombie:   '🧟 Зомби-апокалипсис'
+};
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme === 'fantasy' ? '' : theme);
+  gameState.worldTheme = theme;
+  // sync both selectors
+  const s = document.getElementById('s-theme');
+  const w = document.getElementById('world-setting');
+  if (s) s.value = theme;
+  if (w) w.value = theme;
+}
+
+function applyThemePreview(theme) {
+  document.documentElement.setAttribute('data-theme', theme === 'fantasy' ? '' : theme);
+  updateClassOptions(theme);
+}
+
+const providerHints = {
+  anthropic: 'Ключ начинается с sk-ant-... — получить на console.anthropic.com',
+  deepseek: 'Ключ начинается с sk-... — получить на platform.deepseek.com',
+  openai: 'Ключ начинается с sk-... — получить на platform.openai.com',
+  openrouter: 'Ключ начинается с sk-or-... — получить на openrouter.ai',
+  mistral: 'Ключ получить на console.mistral.ai',
+  groq: 'Ключ получить на console.groq.com'
+};
+
+const defaultModels = {
+  anthropic: 'claude-sonnet-4-20250514',
+  deepseek: 'deepseek-chat',
+  openai: 'gpt-4o',
+  openrouter: 'nvidia/nemotron-3-super-120b-a12b:free',
+  mistral: 'mistral-large-latest',
+  groq: 'llama-3.3-70b-versatile'
+};
+
+// ══════════════════════════════════════
+// PROVIDER HINT
+// ══════════════════════════════════════
+function updateProviderHint() {
+  const p = document.getElementById('ai-provider').value;
+  document.getElementById('provider-hint').textContent = providerHints[p] || '';
+  const model = document.getElementById('ai-model');
+  model.innerHTML = `<option value="${defaultModels[p]}">${defaultModels[p]}</option>`;
+  if (p === 'anthropic') {
+    model.innerHTML = `
+      <option value="claude-sonnet-4-20250514">Claude Sonnet 4 (рекомендую)</option>
+      <option value="claude-opus-4-20250514">Claude Opus 4 (умнее, медленнее)</option>
+      <option value="claude-haiku-4-5">Claude Haiku (быстрый)</option>`;
+  } else if (p === 'deepseek') {
+    model.innerHTML = `
+      <option value="deepseek-chat">DeepSeek Chat (рекомендую)</option>
+      <option value="deepseek-reasoner">DeepSeek Reasoner (R1)</option>`;
+  } else if (p === 'openrouter') {
+    model.innerHTML = `
+      <option value="nvidia/nemotron-3-super-120b-a12b:free">nvidia/nemotron-3-super-120b (бесплатно)</option>
+      <option value="meta-llama/llama-3.3-70b-instruct:free">meta-llama/llama-3.3-70b (бесплатно)</option>
+      <option value="google/gemini-2.0-flash-exp:free">google/gemini-2.0-flash (бесплатно)</option>
+      <option value="deepseek/deepseek-r1:free">deepseek/deepseek-r1 (бесплатно)</option>`;
+  }
+}
+
+function updateModelOptions() {
+  const p = document.getElementById('s-provider').value;
+  const modelInput = document.getElementById('s-model');
+  const warn = document.getElementById('openrouter-warn');
+  const hint = document.getElementById('s-model-hint');
+
+  // Show/hide OpenRouter warning
+  if (warn) warn.classList.toggle('visible', p === 'openrouter');
+
+  // Model hints per provider
+  const hints = {
+    anthropic: 'claude-sonnet-4-20250514 · claude-opus-4-20250514 · claude-haiku-4-5',
+    deepseek: 'deepseek-chat · deepseek-reasoner',
+    openai: 'gpt-4o · gpt-4o-mini · gpt-4-turbo',
+    openrouter: 'Введите точное название модели с openrouter.ai, например: meta-llama/llama-3.3-70b-instruct:free',
+    mistral: 'mistral-large-latest · mistral-small-latest',
+    groq: 'llama-3.3-70b-versatile · mixtral-8x7b-32768',
+  };
+  if (hint) hint.textContent = hints[p] || '';
+
+  // Set default value if field is empty or was a different provider default
+  if (!modelInput.value || Object.values(defaultModels).includes(modelInput.value)) {
+    modelInput.value = defaultModels[p] || '';
+  }
+}
+
+// ══════════════════════════════════════
+// START GAME
+// ══════════════════════════════════════
+function startGame() {
+  const key = document.getElementById('api-key').value.trim();
+  const name = document.getElementById('char-name').value.trim() || 'Странник';
+  if (!key) { alert('Введите API ключ!'); return; }
+
+  gameState.apiKey = key;
+  gameState.provider = document.getElementById('ai-provider').value;
+  gameState.model = document.getElementById('ai-model').value;
+  gameState.charName = name;
+  gameState.charClass = document.getElementById('char-class').value;
+  gameState.charEmoji = getClassEmoji(gameState.charClass);
+  gameState.charAppearance = document.getElementById('char-appearance').value.trim();
+  gameState.charPersonality = document.getElementById('char-personality').value.trim();
+  gameState.worldTheme = document.getElementById('world-setting').value;
+  applyTheme(gameState.worldTheme);
+
+  // Apply world-appropriate starting state based on theme + class
+  const startState = getWorldStartState(gameState.worldTheme, gameState.charClass);
+  Object.assign(gameState, startState);
+  gameState.xp = 0; gameState.xpMax = 100; gameState.level = 1; gameState.day = 1;
+  gameState.npcs = {}; gameState.history = []; gameState.historySummary = ''; gameState.log = [];
+
+  updateUI();
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('game-screen').classList.add('visible');
+
+  const intro = buildIntroPrompt();
+  callAI(intro, true);
+}
+
+function buildIntroPrompt() {
+  let charDetails = `Имя: ${gameState.charName}, класс: ${gameState.charClass}.`;
+  if (gameState.charAppearance) charDetails += ` Внешность: ${gameState.charAppearance}.`;
+  if (gameState.charPersonality) charDetails += ` Характер: ${gameState.charPersonality}.`;
+
+  const themeIntros = {
+    fantasy:
+      `Создай атмосферное вступление (2-3 абзаца) в тёмном фэнтези мире Эльдора. Персонаж в старой таверне "Золотой Дракон" в городе Кирен — запахи эля и дыма, мрачные посетители, намёк на опасность.`,
+    highfantasy:
+      `Создай атмосферное вступление (2-3 абзаца) в мире высокого фэнтези. Персонаж прибыл в великий эльфийский портовый город Митрандаль — белые башни, магические огни, торговцы всех рас, и тревожные слухи о пробуждении Тени на Востоке.`,
+    slavic:
+      `Создай атмосферное вступление (2-3 абзаца) в мире славянского фэнтези. Персонаж на опушке тёмного леса у деревни Чернолесье — запах смолы и костра, старуха-знахарка смотрит пристально, вдали воет что-то нечеловеческое.`,
+    gothic:
+      `Создай атмосферное вступление (2-3 абзаца) в готическом мире. Персонаж добрался до мрачного города Вальхайм под вечным туманом — тёмные шпили соборов, горожане прячут лица, летучие мыши кружат над башнями и кто-то наблюдает из тени.`,
+    ancient:
+      `Создай атмосферное вступление (2-3 абзаца) в античном мире. Персонаж в шумном портовом городе Тарос — мраморные колонны, торговцы кричат на агоре, жрецы несут жертву к храму Ареса, и кто-то шепчет о пророчестве Дельфийского оракула.`,
+    egypt:
+      `Создай атмосферное вступление (2-3 абзаца) в Древнем Египте. Персонаж у врат Мемфиса возле рынка пряностей — жара, запах ладана, крики торговцев, жрецы в белых одеяниях и слухи о проклятой гробнице на западном берегу.`,
+    samurai:
+      `Создай атмосферное вступление (2-3 абзаца) в феодальной Японии. Персонаж прибыл в замковый город Курама — запах сакуры и крови, самураи патрулируют улицы, торговцы кланяются, и разносится слух о гибели даймё прошлой ночью.`,
+    pirates:
+      `Создай атмосферное вступление (2-3 абзаца) в мире пиратских морей. Персонаж в портовой таверне "Ржавый Якорь" на острове Порто-Сангре — солёный ветер, звук волн, пьяные матросы и карта сокровищ на столе у мёртвого незнакомца.`,
+    western:
+      `Создай атмосферное вступление (2-3 абзаца) в мире Дикого Запада. Персонаж только что въехал в пыльный городок Дедвуд-Крик — скрип досок под ногами, пьяный пианист в салуне, шериф смотрит подозрительно, и на доске висит чья-то ориентировка.`,
+    cyberpunk:
+      `Создай атмосферное вступление (2-3 абзаца) в неоновом мегаполисе Нова-Крипт — киберпанк, 2187 год. Персонаж в баре "Статический Шум" в нижнем ярусе — кислотный дождь за окном, голограммы мигают, и незнакомец предлагает опасный контракт.`,
+    postapoc:
+      `Создай атмосферное вступление (2-3 абзаца) в постапокалиптическом мире. Персонаж добрался до торгового бункера "Последний шанс" в выжженных пустошах — ржавые стены, запах машинного масла, выжившие смотрят настороженно, снаружи воют мутанты.`,
+    zombie:
+      `Создай атмосферное вступление (2-3 абзаца) в мире зомби-апокалипсиса. Прошло 3 года с начала Вспышки. Персонаж находится в торговом центре "Меркурий" на 3-м этаже — баррикады из мебели, тусклый свет от генератора, группа выживших смотрит настороженно. Снизу доносится знакомый хруст — заражённые бродят на первом этаже. Опиши гнетущую атмосферу, запах страха и ржавчины, пятна крови на полу. Один из выживших обращается к персонажу.`,
+  };
+
+  const diffIntro = {
+    easy: `Тон вступления: тёплый, обнадёживающий. Мир приветлив. Одна из деталей вступления намекает на удачу или доброжелательного NPC, готового помочь.`,
+    normal: `Тон вступления: нейтральный, атмосферный. Мир неоднозначен — есть как угроза, так и возможность. NPC настроен нейтрально.`,
+    hard: `Тон вступления: мрачный, напряжённый. С первых секунд ощущается угроза. Один из деталей вступления намекает на скрытую опасность, недоверие окружающих или тяжёлое прошлое этого места. NPC с подозрением смотрит на чужака.`,
+  };
+  const diffHint = diffIntro[gameState.difficulty] || diffIntro.normal;
+
+  return `Начни приключение для персонажа. ${charDetails}
+${themeIntros[gameState.worldTheme] || themeIntros.fantasy}
+${diffHint}
+Если у персонажа указана внешность — другие NPC могут её замечать. Если указан характер — учитывай его в описании мыслей и реакций персонажа.
+Используй яркие детали — запахи, звуки, людей.
+Заверши описанием одного персонажа или события которое ждёт реакции игрока.`;
+}
+
+// ══════════════════════════════════════
+// AI CALL
+// ══════════════════════════════════════
+const themeSettings = {
+  fantasy:     'Тёмное фэнтези, средневековый мир Эльдора — магия, мечи, тёмные леса, древние проклятия и скрытые тайны.',
+  highfantasy: 'Высокое фэнтези в духе Толкина — древние королевства, эльфы, гномы, орки, могучие маги и великий квест против тьмы.',
+  slavic:      'Славянское фэнтези — дремучие леса, избушки на курьих ножках, лешие, русалки, Баба-Яга, Кощей и древние боги.',
+  gothic:      'Готический ужас — проклятые замки, вампиры-лорды, туманные болота, инквизиция, культы и сделки с тьмой.',
+  ancient:     'Античный мир — Рим или Греция богов и героев. Олимп реален, мифические чудовища бродят по земле, а судьбы плетут Мойры.',
+  egypt:       'Древний Египет, эпоха фараонов — боги реальны, жрецы могущественны, гробницы хранят тысячелетние секреты и проклятия.',
+  samurai:     'Феодальная Япония — самурайские кланы, кодекс бусидо, ниндзя в тени, духи ками, демоны они и честь превыше жизни.',
+  pirates:     'Эпоха пиратов — Карибское море, острова сокровищ, морские сражения, проклятое золото и портовые таверны.',
+  western:     'Дикий Запад — граница закона, пыльные городки, шерифы и бандиты, золотая лихорадка, индейские земли и честные дуэли.',
+  cyberpunk:   'Киберпанк — мегаполис Нова-Крипт, 2187 год. Корпорации правят миром, улицы в неоне, импланты, хакеры и наёмники.',
+  postapoc:    'Постапокалипсис — выжженный мир после катастрофы. Радиоактивные пустоши, банды мародёров, бункеры выживших и мутанты.',
+  zombie:      'Зомби-апокалипсис — мир рухнул 3 года назад. Города кишат заражёнными, выжившие объединились в группы или превратились в хищников. Ресурсы на исходе, доверие — роскошь. Каждый выстрел может привлечь орду.',
+};
+
+function buildSystemPrompt() {
+  const gs = gameState;
+
+  // ── Персонаж ──
+  let charInfo = `${gs.charName} (${gs.charClass})`;
+  if (gs.charAppearance)  charInfo += `, внешность: ${gs.charAppearance}`;
+  if (gs.charPersonality) charInfo += `, характер: ${gs.charPersonality}`;
+
+  // ── Сложность (сжато) ──
+  const diffMap = {
+    easy:   'Сложность: ЛЁГКАЯ. Урон −5..−15 ХП, лечение щедрое. NPC помогают, удача улыбается, предательства редки.',
+    normal: 'Сложность: СРЕДНЯЯ. Урон −10..−25 ХП. NPC следуют своим интересам, моральные дилеммы без правильного ответа.',
+    hard:   'Сложность: ХАРДКОР. Урон −20..−45 ХП, ресурсы редки. Предательства — норма. NPC лгут. Мир жесток и равнодушен к герою.',
+  };
+
+  // ── Стиль и длина (сжато) ──
+  const styleMap = {
+    action:   'Стиль: ЭКШН — динамика, бои, погони.',
+    balanced: 'Стиль: СБАЛАНСИРОВАННЫЙ.',
+    roleplay: 'Стиль: РОЛЕВОЙ — диалоги, интриги, NPC.',
+  };
+  const lengthMap = {
+    short:  'Ответ: 80-130 слов.',
+    medium: 'Ответ: 150-250 слов.',
+    long:   'Ответ: 280-400 слов.',
+  };
+
+  // ── NPC (только имя + настроение + роль, без деталей) ──
+  const npcList = Object.keys(gs.npcs).length
+    ? 'NPC: ' + Object.entries(gs.npcs).map(([n,d]) => {
+        const m = d.mood === 'ally' ? '💚' : d.mood === 'hostile' ? '🔴' : '🟡';
+        return `${m}${n}${d.role ? ' ('+d.role+')' : ''}${d.notes ? ' — '+d.notes : ''}`;
+      }).join('; ')
+    : '';
+
+  const summaryBlock = gs.historySummary ? `ИСТОРИЯ: ${gs.historySummary}\n` : '';
+  const themeDesc = themeSettings[gs.worldTheme] || themeSettings.fantasy;
+  const questBlock = gs.quest ? `КВЕСТ: ${gs.quest.title} — ${gs.quest.desc}\n` : '';
+
+  return `РПГ-нарратор. Сеттинг: ${themeDesc}
+${diffMap[gs.difficulty] || diffMap.normal} ${styleMap[gs.narrativeStyle] || styleMap.balanced} ${lengthMap[gs.responseLength] || lengthMap.medium}
+Персонаж: ${charInfo}. Локация: ${gs.location}. Погода: ${gs.weather}. День ${gs.day}.
+Инвентарь: ${gs.inventory.join(', ')}.
+${npcList}
+${questBlock}${summaryBlock}
+ПРАВИЛА: Атмосферные описания. Не решай за игрока. NPC помнят игрока и действуют в своих интересах.
+
+ТЕГИ (обязательно в каждом ответе):
+Статы: [СТАТ: ХП=N, МП=N, ОПЫТ=N, ЛОКАЦИЯ=..., ПОГОДА=..., ДЕНЬ=+1]
+Инвентарь: [СТАТ: ИНВЕНТАРЬ=+Предмет] или [СТАТ: ИНВЕНТАРЬ=-Предмет]
+NPC: [НПС: Имя=±N, Роль=..., Место=..., Заметка=...]
+Квест: [КВЕСТ: Название | Описание] / [КВЕСТ: ЗАВЕРШЁН: Название]
+
+Обновляй ХП/МП/ОПЫТ/ЛОКАЦИЮ каждый ответ. Монеты: удали старое, добавь новое.
+Язык: русский.`;
+}
+
+// ══════════════════════════════════════
+// SIDEBAR TOGGLE
+// ══════════════════════════════════════
+function toggleSidebar() {
+  gameState.sidebarHidden = !gameState.sidebarHidden;
+  const screen = document.getElementById('game-screen');
+  const btn = document.getElementById('sidebar-btn');
+  screen.classList.toggle('sidebar-hidden', gameState.sidebarHidden);
+  btn.title = gameState.sidebarHidden ? 'Показать панель' : 'Скрыть панель';
+  // On mobile the sidebar opens as overlay — default state is hidden
+  const overlay = document.getElementById('sidebar-overlay');
+  if (overlay) overlay.style.display = (!gameState.sidebarHidden && window.innerWidth <= 700) ? 'block' : '';
+}
+
+// History window before summarization kicks in
+const HISTORY_WINDOW = 8;   // было 16 — меньше контекста, меньше токенов
+const SUMMARIZE_AT   = 12;  // было 20 — сжимаем историю раньше
+
+async function callAI(userMessage, isSystem = false) {
+  setLoading(true);
+
+  if (!isSystem) {
+    addToLog({ type: 'player', text: userMessage });
+    gameState.history.push({ role: 'user', content: userMessage });
+  }
+
+  // Summarize if history is getting long
+  if (!isSystem && gameState.history.length > SUMMARIZE_AT) {
+    await summarizeHistory();
+  }
+
+  try {
+    const messages = isSystem
+      ? [{ role: 'user', content: userMessage }]
+      : gameState.history.slice(-HISTORY_WINDOW);
+
+    const response = await fetchFromProvider(messages);
+    const text = response;
+
+    parseStats(text);
+    parseNPCs(text);
+    parseQuest(text);
+    const cleanText = text
+      .replace(/\[СТАТ:[^\]]*\]/g, '')
+      .replace(/\[НПС:[^\]]*\]/g, '')
+      .replace(/\[КВЕСТ:[^\]]*\]/g, '')
+      .trim();
+
+    addToLog({ type: 'narrator', text: cleanText });
+    gameState.history.push({ role: 'assistant', content: text });
+    autoSave();
+
+  } catch (err) {
+    addToLog({ type: 'system', text: `⚠ Ошибка связи: ${err.message}` });
+    console.error(err);
+  }
+
+  setLoading(false);
+}
+
+async function summarizeHistory() {
+  const toCompress = gameState.history.slice(0, -HISTORY_WINDOW);
+  if (toCompress.length < 4) return;
+
+  addToLog({ type: 'system', text: '📜 Нарратор сжимает летопись прошлых событий...' });
+
+  // Include existing summary in the compression so it accumulates correctly
+  const existingCtx = gameState.historySummary
+    ? `Предыдущее резюме:\n${gameState.historySummary}\n\nНовые события:\n`
+    : '';
+
+  const summaryPrompt = `Ниже — фрагменты из ролевой игры. Напиши краткое резюме (3-5 предложений) 
+ключевых событий, встреченных NPC, принятых решений и текущего положения персонажа. 
+Пиши от третьего лица, сухо и информативно. Только факты, без атмосферы.\n\n` +
+    existingCtx +
+    toCompress.map(m => `[${m.role === 'user' ? 'ИГРОК' : 'МИР'}]: ${m.content.slice(0, 200)}`).join('\n');
+
+  try {
+    const res = await fetchFromProvider([{ role: 'user', content: summaryPrompt }]);
+    const newSummary = res.replace(/\[СТАТ:[^\]]*\]/g, '').replace(/\[НПС:[^\]]*\]/g, '').replace(/\[КВЕСТ:[^\]]*\]/g, '').trim();
+    // Replace old summary entirely — new one already incorporates it
+    gameState.historySummary = newSummary.slice(0, 1500); // cap at ~1500 chars
+    // Keep only recent history
+    gameState.history = gameState.history.slice(-HISTORY_WINDOW);
+    addToLog({ type: 'system', text: '📜 Летопись сжата. Мир помнит главное.' });
+  } catch(e) {
+    // On error, just trim history to window
+    gameState.history = gameState.history.slice(-HISTORY_WINDOW);
+  }
+}
+
+async function fetchFromProvider(messages) {
+  const { provider, apiKey, model } = gameState;
+
+  // ── Anthropic ──
+  if (provider === 'anthropic') {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: 600,
+        system: buildSystemPrompt(),
+        messages
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    trackTokens(data.usage?.input_tokens, data.usage?.output_tokens, provider, model);
+    return data.content[0].text;
+  }
+
+  // ── OpenAI / OpenRouter / Groq / DeepSeek (compatible) ──
+  if (provider === 'openai' || provider === 'openrouter' || provider === 'groq' || provider === 'deepseek') {
+    const baseUrls = {
+      openai: 'https://api.openai.com/v1/chat/completions',
+      openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+      groq: 'https://api.groq.com/openai/v1/chat/completions',
+      deepseek: 'https://api.deepseek.com/chat/completions'
+    };
+    const res = await fetch(baseUrls[provider], {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+        ...(provider === 'openrouter' ? { 'HTTP-Referer': 'https://eldora-rpg.app', 'X-Title': 'Eldora Chronicles' } : {})
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: 600,
+        messages: [
+          { role: 'system', content: buildSystemPrompt() },
+          ...messages
+        ]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+    trackTokens(data.usage?.prompt_tokens, data.usage?.completion_tokens, provider, model);
+    return data.choices[0].message.content;
+  }
+
+  // ── Mistral ──
+  if (provider === 'mistral') {
+    const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: 600,
+        messages: [
+          { role: 'system', content: buildSystemPrompt() },
+          ...messages
+        ]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+    trackTokens(data.usage?.prompt_tokens, data.usage?.completion_tokens, provider, model);
+    return data.choices[0].message.content;
+  }
+
+  throw new Error('Неизвестный провайдер');
+}
+
+// ══════════════════════════════════════
+// TOKEN TRACKING
+// ══════════════════════════════════════
+// Approximate cost per 1M tokens (USD) — input / output
+const tokenPrices = {
+  'claude-sonnet-4-20250514': [3, 15],
+  'claude-opus-4-20250514':   [15, 75],
+  'claude-haiku-4-5':         [0.8, 4],
+  'gpt-4o':                   [5, 15],
+  'deepseek-chat':             [0.27, 1.1],
+  'deepseek-reasoner':         [0.55, 2.19],
+  'mistral-large-latest':      [3, 9],
+};
+function trackTokens(inTok, outTok, provider, model) {
+  if (!inTok && !outTok) return;
+  gameState.tokensIn  = (gameState.tokensIn  || 0) + (inTok  || 0);
+  gameState.tokensOut = (gameState.tokensOut || 0) + (outTok || 0);
+  const bar = document.getElementById('token-bar');
+  if (!bar) return;
+  // Only show for paid providers
+  const isFree = provider === 'groq' || (provider === 'openrouter' && gameState.model.includes(':free'));
+  bar.style.display = isFree ? 'none' : 'flex';
+  document.getElementById('tok-in').textContent  = gameState.tokensIn.toLocaleString();
+  document.getElementById('tok-out').textContent = gameState.tokensOut.toLocaleString();
+  const prices = tokenPrices[model];
+  if (prices) {
+    const cost = ((gameState.tokensIn / 1e6) * prices[0] + (gameState.tokensOut / 1e6) * prices[1]).toFixed(4);
+    document.getElementById('tok-cost').textContent = `≈ $${cost}`;
+  } else {
+    document.getElementById('tok-cost').textContent = '';
+  }
+}
+
+// ══════════════════════════════════════
+// QUEST PARSING
+// ══════════════════════════════════════
+function parseQuest(text) {
+  const matches = [...text.matchAll(/\[КВЕСТ:([^\]]*)\]/g)];
+  if (!matches.length) return;
+  matches.forEach(match => {
+    const raw = match[1].trim();
+    if (raw.startsWith('ЗАВЕРШЁН') || raw.startsWith('ПРОВАЛЁН')) {
+      const status = raw.startsWith('ЗАВЕРШЁН') ? '✅ Квест завершён' : '❌ Квест провалён';
+      const questName = raw.replace(/^(ЗАВЕРШЁН|ПРОВАЛЁН):?\s*/, '');
+      addToLog({ type: 'system', text: `${status}: ${questName || (gameState.quest?.title || '')}` });
+      gameState.quest = null;
+      updateQuestUI();
+    } else {
+      const parts = raw.split('|');
+      const title = parts[0].trim();
+      const desc  = (parts[1] || '').trim();
+      gameState.quest = { title, desc };
+      updateQuestUI();
+      addToLog({ type: 'system', text: `🎯 Новый квест: ${title}` });
+    }
+  });
+}
+
+function updateQuestUI() {
+  const block = document.getElementById('quest-block');
+  if (!block) return;
+  if (gameState.quest) {
+    block.classList.add('has-quest');
+    document.getElementById('quest-title').textContent = gameState.quest.title;
+    document.getElementById('quest-desc').textContent  = gameState.quest.desc;
+  } else {
+    block.classList.remove('has-quest');
+  }
+}
+
+// ══════════════════════════════════════
+// CLEAR LOG
+// ══════════════════════════════════════
+function clearLog() {
+  if (!confirm('Очистить историю сообщений?\nГеймстейт (характеристики, инвентарь, NPC) сохранится.')) return;
+  gameState.log = [];
+  const log = document.getElementById('story-log');
+  const typing = document.getElementById('typing');
+  while (log.firstChild && log.firstChild !== typing) log.removeChild(log.firstChild);
+  addToLog({ type: 'system', text: '🗑 Лог очищен. Характеристики и прогресс сохранены.' });
+  autoSave();
+}
+
+// ══════════════════════════════════════
+// EXPORT CHARACTER
+// ══════════════════════════════════════
+function exportCharacter() {
+  const charData = {
+    charName:        gameState.charName,
+    charClass:       gameState.charClass,
+    charEmoji:       gameState.charEmoji,
+    charAppearance:  gameState.charAppearance,
+    charPersonality: gameState.charPersonality,
+    hp: gameState.hp, hpMax: gameState.hpMax,
+    mp: gameState.mp, mpMax: gameState.mpMax,
+    xp: gameState.xp, xpMax: gameState.xpMax,
+    level: gameState.level,
+    inventory: gameState.inventory,
+    npcs: gameState.npcs,
+    quest: gameState.quest,
+    exportedAt: new Date().toISOString(),
+    exportedFrom: gameState.worldTheme,
+  };
+  const blob = new Blob([JSON.stringify(charData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${gameState.charName}_${gameState.charClass}_lv${gameState.level}.json`;
+  a.click();
+  addToLog({ type: 'system', text: `🧑 Персонаж ${gameState.charName} экспортирован.` });
+}
+
+// ══════════════════════════════════════
+// INVENTORY HELPERS — smart item/currency stacking
+// ══════════════════════════════════════
+
+// Extract numeric quantity from item string: "15 монет" → 15, "Зелье ×3" → 3, "Нож" → 1
+function itemQty(name) {
+  const m = name.match(/^(\d+)\s/) || name.match(/[×x](\d+)/i);
+  return m ? parseInt(m[1], 10) : 1;
+}
+
+// Strip quantity from item name: "15 монет" → "монет", "Зелье ×3" → "Зелье", "Нож" → "Нож"
+function itemBase(name) {
+  return name.replace(/^\d+\s+/, '').replace(/\s*[×x]\d+\s*$/i, '').trim();
+}
+
+// Is this a currency / countable resource? (монеты, монет, золото, рё, монеты, кредиты, реалы, денарии, дебены, крышки, доллары, патроны, заряды)
+const currencyWords = ['монет', 'монеты', 'монета', 'золот', 'рё', 'кредит', 'реал', 'денари', 'дебен', 'крышк', 'доллар', 'шиллинг', 'патрон', 'заряд', 'стрел'];
+function isCurrency(name) {
+  const base = itemBase(name).toLowerCase();
+  return currencyWords.some(w => base.includes(w));
+}
+
+// Add item to inventory with smart stacking
+function inventoryAdd(item) {
+  item = item.trim();
+  if (!item) return;
+  const baseNew = itemBase(item);
+  const qtyNew  = itemQty(item);
+  const isCurr  = isCurrency(item);
+
+  // Try to find existing matching slot
+  const idx = gameState.inventory.findIndex(existing => {
+    const baseEx = itemBase(existing);
+    return baseEx.toLowerCase() === baseNew.toLowerCase();
+  });
+
+  if (idx !== -1) {
+    // Merge quantities
+    const qtyEx = itemQty(gameState.inventory[idx]);
+    const total  = qtyEx + qtyNew;
+    gameState.inventory[idx] = formatItem(baseNew, total, isCurr);
+  } else {
+    // New item
+    gameState.inventory.push(formatItem(baseNew, qtyNew, isCurr));
+  }
+}
+
+// Remove item from inventory with smart stacking
+function inventoryRemove(item) {
+  item = item.trim();
+  if (!item) return;
+  const baseNew = itemBase(item);
+  const qtyNew  = itemQty(item);
+
+  const idx = gameState.inventory.findIndex(existing => {
+    const baseEx = itemBase(existing);
+    return baseEx.toLowerCase() === baseNew.toLowerCase();
+  });
+
+  if (idx === -1) return; // item not found — ignore
+
+  const qtyEx = itemQty(gameState.inventory[idx]);
+  const remaining = qtyEx - qtyNew;
+
+  if (remaining <= 0) {
+    gameState.inventory.splice(idx, 1);
+  } else {
+    const baseEx = itemBase(gameState.inventory[idx]);
+    gameState.inventory[idx] = formatItem(baseEx, remaining, isCurrency(item));
+  }
+}
+
+// Format item string: currency → "15 монет", stacked → "Зелье ×3", single → "Нож"
+function formatItem(base, qty, isCurr) {
+  if (qty <= 1 && !isCurr) return base;
+  if (isCurr) return `${qty} ${base}`;
+  return `${base} ×${qty}`;
+}
+
+// ══════════════════════════════════════
+// PARSE STATS FROM AI RESPONSE
+// ══════════════════════════════════════
+function parseStats(text) {
+  const matches = [...text.matchAll(/\[СТАТ:([^\]]*)\]/g)];
+  if (!matches.length) return;
+
+  let anyStatChanged = false;
+  let inventoryChanges = [];
+
+  matches.forEach(match => {
+    const raw = match[1];
+
+    const hp = raw.match(/ХП=(\d+)/);
+    if (hp) { const newHp = Math.min(+hp[1], gameState.hpMax); if (newHp !== gameState.hp) { gameState.hp = newHp; anyStatChanged = true; } }
+
+    const mp = raw.match(/МП=(\d+)/);
+    if (mp) { const newMp = Math.min(+mp[1], gameState.mpMax); if (newMp !== gameState.mp) { gameState.mp = newMp; anyStatChanged = true; } }
+
+    const xp = raw.match(/ОПЫТ=(\d+)/);
+    if (xp) { gameState.xp = +xp[1]; anyStatChanged = true; }
+
+    const loc = raw.match(/ЛОКАЦИЯ=([^,\]]+)/);
+    if (loc) { const newLoc = loc[1].trim(); if (newLoc !== gameState.location) { gameState.location = newLoc; anyStatChanged = true; } }
+
+    const weather = raw.match(/ПОГОДА=([^,\]]+)/);
+    if (weather) { gameState.weather = weather[1].trim(); anyStatChanged = true; }
+
+    const dayDelta = raw.match(/ДЕНЬ=\+(\d+)/);
+    if (dayDelta) {
+      gameState.day += +dayDelta[1];
+      addToLog({ type: 'system', text: `🌅 Прошёл день. Сейчас: День ${gameState.day}.` });
+      anyStatChanged = true;
+    }
+
+    // Smart inventory add — supports "ИНВЕНТАРЬ=+15 монет", "ИНВЕНТАРЬ=+Онигири ×2"
+    const invAdd = raw.match(/ИНВЕНТАРЬ=\+(.+?)(?=,\s*(?:ХП|МП|ОПЫТ|ЛОКАЦИЯ|ПОГОДА|ДЕНЬ|ИНВЕНТАРЬ)|$)/);
+    if (invAdd) {
+      const item = invAdd[1].trim();
+      inventoryAdd(item);
+      inventoryChanges.push({ action: '+', item });
+      anyStatChanged = true;
+    }
+
+    // Smart inventory remove
+    const invRem = raw.match(/ИНВЕНТАРЬ=-(.+?)(?=,\s*(?:ХП|МП|ОПЫТ|ЛОКАЦИЯ|ПОГОДА|ДЕНЬ|ИНВЕНТАРЬ)|$)/);
+    if (invRem) {
+      const item = invRem[1].trim();
+      inventoryRemove(item);
+      inventoryChanges.push({ action: '-', item });
+      anyStatChanged = true;
+    }
+  });
+
+  // Level up check
+  while (gameState.xp >= gameState.xpMax) {
+    gameState.xp -= gameState.xpMax;
+    gameState.level++;
+    gameState.xpMax = Math.floor(gameState.xpMax * 1.5);
+    gameState.hpMax += 10; gameState.hp = gameState.hpMax;
+    addToLog({ type: 'system', text: `⭐ УРОВЕНЬ ${gameState.level}! Макс. ХП увеличено до ${gameState.hpMax}.` });
+  }
+
+  // Show inventory change log entries
+  inventoryChanges.forEach(({ action, item }) => {
+    const emoji = action === '+' ? '🎒+' : '🎒−';
+    addToLog({ type: 'system', text: `${emoji} ${item}` });
+  });
+
+  if (anyStatChanged) updateUI();
+}
+
+// ══════════════════════════════════════
+// PARSE NPC RELATIONS
+// ══════════════════════════════════════
+function parseNPCs(text) {
+  // Support multiple [НПС:...] blocks in one response
+  const matches = [...text.matchAll(/\[НПС:([^\]]*)\]/g)];
+  if (!matches.length) return;
+
+  const moodLabel = { ally: 'Союзник', neutral: 'Нейтрал', hostile: 'Враждебен' };
+  const moodEmoji = { ally: '💚', neutral: '🟡', hostile: '🔴' };
+
+  matches.forEach(match => {
+    const raw = match[1];
+    const entries = raw.split('|');
+
+    entries.forEach(entry => {
+      entry = entry.trim();
+      const m = entry.match(/([^=,|]+)=([+\-]\d+)/);
+      if (!m) return;
+      const name  = m[1].trim();
+      const delta = parseInt(m[2], 10);
+      const prevScore = gameState.npcs[name]?.score ?? 50;
+      const prevMood  = gameState.npcs[name]?.mood  ?? 'neutral';
+
+      if (!gameState.npcs[name]) gameState.npcs[name] = { score: 50, mood: 'neutral', role: '', lastSeen: '', notes: '' };
+
+      gameState.npcs[name].score = Math.max(0, Math.min(100, gameState.npcs[name].score + delta));
+      const s = gameState.npcs[name].score;
+      gameState.npcs[name].mood = s >= 65 ? 'ally' : s <= 35 ? 'hostile' : 'neutral';
+
+      const role = entry.match(/Роль=([^,|]+)/);
+      if (role) gameState.npcs[name].role = role[1].trim();
+
+      const place = entry.match(/Место=([^,|]+)/);
+      if (place) gameState.npcs[name].lastSeen = place[1].trim();
+
+      const note = entry.match(/Заметка=([^,|]+)/);
+      if (note) gameState.npcs[name].notes = note[1].trim();
+
+      const emoji = moodEmoji[gameState.npcs[name].mood];
+      addToLog({ type: 'system', text: `${emoji} ${name}${gameState.npcs[name].role ? ' (' + gameState.npcs[name].role + ')' : ''}: ${delta > 0 ? '+' + delta : delta}` });
+
+      // Animate the bar in-place if row already exists (no full re-render flicker)
+      const safeId = name.replace(/\s/g, '_');
+      const barEl   = document.getElementById(`npc-bar-${safeId}`);
+      const scoreEl = document.getElementById(`npc-score-${safeId}`);
+      const rowEl   = document.querySelector(`.npc-row[data-npc="${name}"]`);
+
+      if (barEl && scoreEl && rowEl) {
+        // Update bar & score in place
+        barEl.style.width = `${gameState.npcs[name].score}%`;
+        barEl.className = `npc-fill ${gameState.npcs[name].mood}`;
+        scoreEl.textContent = gameState.npcs[name].score;
+        scoreEl.className = `npc-score-val ${delta > 0 ? 'up' : 'down'}`;
+        setTimeout(() => scoreEl.className = 'npc-score-val', 1400);
+
+        // Row flash
+        rowEl.classList.remove('flash-up', 'flash-down');
+        void rowEl.offsetWidth; // reflow
+        rowEl.classList.add(delta > 0 ? 'flash-up' : 'flash-down');
+
+        // Floating delta badge
+        const badge = document.createElement('div');
+        badge.className = `npc-delta ${delta > 0 ? 'pos' : 'neg'}`;
+        badge.textContent = delta > 0 ? `+${delta}` : delta;
+        rowEl.appendChild(badge);
+        setTimeout(() => badge.remove(), 2100);
+
+        // If mood changed — do full re-render so emoji/sort updates
+        if (gameState.npcs[name].mood !== prevMood) {
+          setTimeout(() => updateUI(), 700);
+        }
+      } else {
+        // Row not yet in DOM — full render
+        updateUI();
+      }
+    });
+  });
+}
+
+// ══════════════════════════════════════
+// UI
+// ══════════════════════════════════════
+
+// Track previous values for flash animations
+let _prevHp = null, _prevMp = null, _prevXp = null;
+
+function flashStatRow(rowId, isUp) {
+  const el = document.getElementById(rowId);
+  if (!el) return;
+  el.classList.remove('flash-up', 'flash-down');
+  void el.offsetWidth; // reflow
+  el.classList.add(isUp ? 'flash-up' : 'flash-down');
+  setTimeout(() => el.classList.remove('flash-up', 'flash-down'), 900);
+}
+
+function updateUI() {
+  document.getElementById('display-name').textContent = `${gameState.charName} · Ур.${gameState.level}`;
+  document.getElementById('display-class').textContent = gameState.charClass;
+  document.getElementById('char-avatar').textContent = gameState.charEmoji;
+
+  const setBar = (barId, rowId, val, max, valId, prevVal) => {
+    document.getElementById(barId).style.width = `${Math.max(0, Math.min(100, (val/max)*100))}%`;
+    document.getElementById(valId).textContent = `${val}/${max}`;
+    if (prevVal !== null && prevVal !== val) {
+      flashStatRow(rowId, val > prevVal);
+    }
+  };
+
+  setBar('bar-hp', 'row-hp', gameState.hp, gameState.hpMax, 'val-hp', _prevHp);
+  setBar('bar-mp', 'row-mp', gameState.mp, gameState.mpMax, 'val-mp', _prevMp);
+  setBar('bar-xp', 'row-xp', gameState.xp, gameState.xpMax, 'val-xp', _prevXp);
+
+  _prevHp = gameState.hp; _prevMp = gameState.mp; _prevXp = gameState.xp;
+
+  document.getElementById('current-location').textContent = gameState.location;
+  document.getElementById('weather-badge').textContent = gameState.weather;
+  const dc = document.getElementById('day-counter');
+  if (dc) dc.textContent = `День ${gameState.day}`;
+  updateQuestUI();
+
+  const invEl = document.getElementById('inventory-list');
+  // Render with flash support — diff against old render
+  const newItems = gameState.inventory;
+  const oldItems = (invEl._lastItems || []);
+  invEl._lastItems = [...newItems];
+
+  invEl.innerHTML = newItems.map(item => {
+    const isNew = !oldItems.includes(item) && oldItems.length > 0;
+    return `<div class="inv-item${isNew ? ' flash-add' : ''}"><span>•</span> ${item}</div>`;
+  }).join('');
+
+  // NPC relations panel
+  const npcKeys = Object.keys(gameState.npcs);
+  const relBlock = document.getElementById('relations-block');
+  const npcEl = document.getElementById('npc-list');
+  const npcCountEl = document.getElementById('npc-count');
+  if (npcKeys.length > 0) {
+    relBlock.style.display = 'block';
+    if (npcCountEl) npcCountEl.textContent = npcKeys.length;
+    const moodEmoji = { ally: '💚', neutral: '🟡', hostile: '🔴' };
+    const moodLabel = { ally: 'Союзник', neutral: 'Нейтрал', hostile: 'Враждебен' };
+    const sorted = [...npcKeys].sort((a, b) => {
+      const order = { ally: 0, neutral: 1, hostile: 2 };
+      return (order[gameState.npcs[a].mood] || 1) - (order[gameState.npcs[b].mood] || 1);
+    });
+    npcEl.innerHTML = sorted.map(name => {
+      const d = gameState.npcs[name];
+      const subtitle = [d.role, d.lastSeen ? `📍${d.lastSeen}` : ''].filter(Boolean).join(' · ');
+      return `<div class="npc-row" data-npc="${name}" onmouseenter="showNpcPopup(event,'${name.replace(/'/g,"\\'")}',this)" onmouseleave="hideNpcPopup()">
+        <div class="npc-mood">${moodEmoji[d.mood] || '🟡'}</div>
+        <div class="npc-info">
+          <div class="npc-name">${name}</div>
+          ${subtitle ? `<div class="npc-sub">${subtitle}</div>` : ''}
+        </div>
+        <div class="npc-score-col">
+          <div class="npc-score-val" id="npc-score-${name.replace(/\s/g,'_')}">${d.score}</div>
+          <div class="npc-bar"><div class="npc-fill ${d.mood}" id="npc-bar-${name.replace(/\s/g,'_')}" style="width:${d.score}%"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    relBlock.style.display = 'none';
+  }
+}
+
+function addToLog(entry) {
+  gameState.log.push(entry);
+  renderEntry(entry);
+  const log = document.getElementById('story-log');
+  setTimeout(() => log.scrollTop = log.scrollHeight, 100);
+}
+
+function renderEntry(entry) {
+  const log = document.getElementById('story-log');
+  const el = document.createElement('div');
+  el.className = 'story-entry';
+
+  if (entry.type === 'narrator') {
+    // Format text: *italics*, **bold**
+    let html = entry.text
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+    el.innerHTML = `<div class="entry-narrator"><p>${html}</p></div>`;
+  } else if (entry.type === 'player') {
+    el.innerHTML = `<div class="entry-player">
+      <div class="entry-player-label">${gameState.charName}</div>
+      <div class="entry-player-text">${entry.text}</div>
+    </div>`;
+  } else if (entry.type === 'system') {
+    el.innerHTML = `<div class="entry-system">${entry.text}</div>`;
+  }
+
+  log.insertBefore(el, document.getElementById('typing'));
+}
+
+function rebuildLog() {
+  const log = document.getElementById('story-log');
+  // Clear except typing indicator
+  const typing = document.getElementById('typing');
+  while (log.firstChild && log.firstChild !== typing) log.removeChild(log.firstChild);
+  gameState.log.forEach(e => renderEntry(e));
+  setTimeout(() => log.scrollTop = log.scrollHeight, 100);
+}
+
+function setLoading(on) {
+  document.getElementById('typing').classList.toggle('visible', on);
+  document.getElementById('btn-send').disabled = on;
+  document.getElementById('player-input').disabled = on;
+}
+
+// ══════════════════════════════════════
+// PLAYER ACTION
+// ══════════════════════════════════════
+function sendAction() {
+  const input = document.getElementById('player-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  input.style.height = 'auto';
+  callAI(text);
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendAction();
+  }
+}
+
+// Auto-resize textarea
+document.addEventListener('DOMContentLoaded', () => {
+  // populate class options for default world
+  updateClassOptions('fantasy');
+
+  const ta = document.getElementById('player-input');
+  if (ta) {
+    ta.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+  }
+});
+
+// ══════════════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════════════
+function autoSave() {
+  try {
+    const save = {
+      ...gameState,
+      apiKey: btoa(gameState.apiKey) // light obfuscation
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+  } catch(e) {}
+}
+
+function saveGame() {
+  autoSave();
+  addToLog({ type: 'system', text: '💾 Мир сохранён.' });
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) { alert('Сохранений не найдено.'); return; }
+    const save = JSON.parse(raw);
+    save.apiKey = atob(save.apiKey);
+    Object.assign(gameState, save);
+    updateUI();
+    rebuildLog();
+    addToLog({ type: 'system', text: '📂 Мир загружен. Добро пожаловать обратно.' });
+    closeSettings();
+  } catch(e) {
+    alert('Ошибка загрузки: ' + e.message);
+  }
+}
+
+function exportSave() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) { alert('Нет сохранений для экспорта.'); return; }
+  const blob = new Blob([raw], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `eldora_save_${Date.now()}.json`;
+  a.click();
+}
+
+function importSave() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = re => {
+      try {
+        localStorage.setItem(SAVE_KEY, re.result);
+        loadGame();
+      } catch(err) { alert('Ошибка импорта: ' + err.message); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function confirmReset() {
+  if (confirm('Начать всё заново? Текущее прохождение будет удалено.')) {
+    localStorage.removeItem(SAVE_KEY);
+    location.reload();
+  }
+}
+
+function renderSetupSlots() {
+  const slots = loadSlots();
+  const section = document.getElementById('setup-slots-section');
+  const container = document.getElementById('setup-slots-list');
+  if (!section || !container) return;
+  if (slots.length === 0) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  container.innerHTML = slots.map((s, i) => {
+    const emoji = themeEmojis[s.worldTheme] || '🌍';
+    const label = themeLabels[s.worldTheme] || s.worldTheme;
+    const date  = new Date(s.savedAt).toLocaleDateString('ru-RU', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+    return `<div class="slot-card">
+      <div class="slot-icon">${s.charEmoji || emoji}</div>
+      <div class="slot-info">
+        <div class="slot-name">${s.charName} · ${label}</div>
+        <div class="slot-meta">${s.charClass} · Ур.${s.level} · День ${s.day} · ${s.location.split(',')[0]}</div>
+        <div class="slot-meta" style="opacity:0.6">${date}</div>
+      </div>
+      <div class="slot-actions">
+        <button class="slot-btn" onclick="restoreFromSetupSlot(${i})">↩ Войти</button>
+        <button class="slot-btn danger" onclick="deleteSetupSlot(${i})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function restoreFromSetupSlot(index) {
+  const slots = loadSlots();
+  const entry = slots[index];
+  if (!entry) return;
+  const snap = { ...entry.snapshot };
+  snap.apiKey = atob(snap.apiKey);
+  Object.assign(gameState, snap);
+  if (!gameState.npcs) gameState.npcs = {};
+  if (!gameState.historySummary) gameState.historySummary = '';
+  if (!gameState.quest) gameState.quest = null;
+  if (!gameState.tokensIn) gameState.tokensIn = 0;
+  if (!gameState.tokensOut) gameState.tokensOut = 0;
+  applyTheme(gameState.worldTheme || 'fantasy');
+  updateUI();
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('game-screen').classList.add('visible');
+  rebuildLog();
+  addToLog({ type: 'system', text: `🌍 Возвращение в «${themeLabels[gameState.worldTheme]}». ${gameState.location}. День ${gameState.day}.` });
+  autoSave();
+}
+
+function deleteSetupSlot(index) {
+  const slots = loadSlots();
+  if (!confirm(`Удалить слот «${slots[index]?.charName}»?`)) return;
+  slots.splice(index, 1);
+  saveSlots(slots);
+  renderSetupSlots();
+}
+function newWorldConfirm() {
+  // Fill the preview of current world
+  const prev = document.getElementById('nw-current-preview');
+  prev.innerHTML = `
+    <strong>${gameState.charEmoji} ${gameState.charName}</strong> · ${gameState.charClass} · Ур.${gameState.level}<br>
+    ${themeEmojis[gameState.worldTheme] || '🌍'} ${themeLabels[gameState.worldTheme] || gameState.worldTheme} · День ${gameState.day}<br>
+    📍 ${gameState.location}
+  `;
+  // Render slots inside new-world modal
+  renderNwSlots();
+  document.getElementById('newworld-modal').classList.add('open');
+}
+function closeNewWorldModal() {
+  document.getElementById('newworld-modal').classList.remove('open');
+}
+
+function doNewWorld(mode) {
+  // 1. Save current world to slot
+  saveWorldToSlot({ ...gameState });
+  autoSave(); // persist slot list
+
+  // 2. Remember credentials if needed
+  const savedKey      = gameState.apiKey;
+  const savedProvider = gameState.provider;
+  const savedModel    = gameState.model;
+
+  // 3. Clear save so setup screen is shown fresh
+  localStorage.removeItem(SAVE_KEY);
+
+  // 4. Reload — on init the setup screen will be shown
+  //    We pass credentials via sessionStorage so the form pre-fills
+  if (mode === 'keep') {
+    sessionStorage.setItem('nw_key',      savedKey);
+    sessionStorage.setItem('nw_provider', savedProvider);
+    sessionStorage.setItem('nw_model',    savedModel);
+  } else {
+    sessionStorage.removeItem('nw_key');
+  }
+
+  location.reload();
+}
+
+function renderNwSlots() {
+  const container = document.getElementById('nw-slots-list');
+  if (!container) return;
+  const slots = loadSlots();
+  if (slots.length === 0) {
+    container.innerHTML = `<div class="slot-card empty"><div class="slot-icon">📭</div><div class="slot-info"><div class="slot-name">Нет сохранённых миров</div></div></div>`;
+    return;
+  }
+  container.innerHTML = slots.map((s, i) => {
+    const emoji = themeEmojis[s.worldTheme] || '🌍';
+    const label = themeLabels[s.worldTheme] || s.worldTheme;
+    const date  = new Date(s.savedAt).toLocaleDateString('ru-RU', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' });
+    const isCurrent = s.worldTheme === gameState.worldTheme && s.charName === gameState.charName;
+    return `<div class="slot-card${isCurrent ? ' empty' : ''}">
+      <div class="slot-icon">${s.charEmoji || emoji}</div>
+      <div class="slot-info">
+        <div class="slot-name">${s.charName} · ${label}${isCurrent ? ' (текущий)' : ''}</div>
+        <div class="slot-meta">${s.charClass} · Ур.${s.level} · День ${s.day} · ${s.location.split(',')[0]}</div>
+        <div class="slot-meta" style="opacity:0.6">${date}</div>
+      </div>
+      <div class="slot-actions">
+        ${!isCurrent ? `<button class="slot-btn" onclick="restoreFromSlotNw(${i})">↩ Войти</button>` : ''}
+        <button class="slot-btn danger" onclick="deleteSlotNw(${i})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function restoreFromSlotNw(index) {
+  closeNewWorldModal();
+  restoreFromSlot(index);
+}
+function deleteSlotNw(index) {
+  deleteSlot(index);
+  renderNwSlots();
+}
+
+// ══════════════════════════════════════
+// NPC POPUP
+// ══════════════════════════════════════
+let npcPopupTimer = null;
+
+function showNpcPopup(event, name, rowEl) {
+  clearTimeout(npcPopupTimer);
+  const d = gameState.npcs[name];
+  if (!d) return;
+  const popup = document.getElementById('npc-popup');
+  const moodLabel = { ally: '💚 Союзник', neutral: '🟡 Нейтрален', hostile: '🔴 Враждебен' };
+
+  document.getElementById('npc-popup-name').textContent = name;
+  document.getElementById('npc-popup-role').textContent = d.role || '';
+  document.getElementById('npc-popup-role').style.display = d.role ? '' : 'none';
+
+  const moodEl = document.getElementById('npc-popup-mood');
+  moodEl.textContent = moodLabel[d.mood] || moodLabel.neutral;
+  moodEl.className = `npc-popup-mood ${d.mood}`;
+
+  const fillEl = document.getElementById('npc-popup-fill');
+  fillEl.style.width = `${d.score}%`;
+  fillEl.className = `npc-popup-fill ${d.mood}`;
+  document.getElementById('npc-popup-score').textContent = `${d.score}/100`;
+
+  const noteEl = document.getElementById('npc-popup-note');
+  if (d.notes) { noteEl.textContent = d.notes; noteEl.style.display = ''; }
+  else { noteEl.style.display = 'none'; }
+
+  const placeEl = document.getElementById('npc-popup-place');
+  if (d.lastSeen) { placeEl.textContent = `📍 ${d.lastSeen}`; placeEl.style.display = ''; }
+  else { placeEl.style.display = 'none'; }
+
+  // Position near row
+  const rect = rowEl.getBoundingClientRect();
+  popup.style.left = `${rect.right + 8}px`;
+  popup.style.top  = `${Math.min(rect.top, window.innerHeight - 200)}px`;
+
+  // On mobile: show above
+  if (window.innerWidth <= 700) {
+    popup.style.left = '50%';
+    popup.style.transform = 'translateX(-50%)';
+    popup.style.top = `${rect.top - 170}px`;
+  } else {
+    popup.style.transform = '';
+  }
+
+  popup.classList.add('visible');
+}
+
+function hideNpcPopup() {
+  npcPopupTimer = setTimeout(() => {
+    document.getElementById('npc-popup').classList.remove('visible');
+  }, 120);
+}
+
+// Keep popup open when hovering it — deferred so the element exists in DOM
+window.addEventListener('DOMContentLoaded', () => {
+  const p = document.getElementById('npc-popup');
+  if (p) {
+    p.addEventListener('mouseenter', () => clearTimeout(npcPopupTimer));
+    p.addEventListener('mouseleave', hideNpcPopup);
+  }
+});
+
+
+// Close new-world modal on overlay click
+document.getElementById('newworld-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeNewWorldModal();
+});
+function openSettings() {
+  document.getElementById('s-provider').value = gameState.provider;
+  document.getElementById('s-api-key').value = gameState.apiKey;
+  document.getElementById('s-model').value = gameState.model;
+  const st = document.getElementById('s-theme');
+  if (st) st.value = gameState.worldTheme || 'fantasy';
+  // Difficulty buttons
+  selectDiff(gameState.difficulty || 'normal', true);
+  // Narrative style & length
+  const sn = document.getElementById('s-narrative');
+  if (sn) sn.value = gameState.narrativeStyle || 'balanced';
+  const sl = document.getElementById('s-length');
+  if (sl) sl.value = gameState.responseLength || 'medium';
+  // Token limits
+  const li = document.getElementById('s-limit-in');
+  const lo = document.getElementById('s-limit-out');
+  if (li) li.value = gameState.limitIn || 0;
+  if (lo) lo.value = gameState.limitOut || 0;
+  // Show current usage vs limit
+  const st2 = document.getElementById('tok-limit-status');
+  if (st2) {
+    const inPct  = gameState.limitIn  ? Math.round((gameState.tokensIn  / gameState.limitIn)  * 100) : null;
+    const outPct = gameState.limitOut ? Math.round((gameState.tokensOut / gameState.limitOut) * 100) : null;
+    const parts = [];
+    if (inPct  !== null) parts.push(`Вход: ${gameState.tokensIn.toLocaleString()} / ${gameState.limitIn.toLocaleString()} (${inPct}%)`);
+    if (outPct !== null) parts.push(`Выход: ${gameState.tokensOut.toLocaleString()} / ${gameState.limitOut.toLocaleString()} (${outPct}%)`);
+    st2.textContent = parts.length ? '📊 Текущий расход: ' + parts.join(' · ') : `📊 Израсходовано: ${gameState.tokensIn.toLocaleString()} вх / ${gameState.tokensOut.toLocaleString()} исх`;
+  }
+  document.getElementById('settings-modal').classList.add('open');
+  renderSlots();
+}
+
+function selectDiff(val, silent) {
+  gameState.difficulty = val;
+  document.querySelectorAll('.diff-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.val === val);
+  });
+  if (!silent) addToLog({ type: 'system', text: `⚙ Сложность: ${val === 'easy' ? '🌿 Лёгкая' : val === 'hard' ? '💀 Хардкор' : '⚔️ Средняя'}` });
+}
+function closeSettings() {
+  document.getElementById('settings-modal').classList.remove('open');
+}
+function applySettings() {
+  const key = document.getElementById('s-api-key').value.trim();
+  if (!key) { alert('Введите API ключ!'); return; }
+  gameState.provider = document.getElementById('s-provider').value;
+  gameState.apiKey = key;
+  gameState.model = document.getElementById('s-model').value.trim() || defaultModels[gameState.provider];
+  // Gameplay settings
+  const sn = document.getElementById('s-narrative');
+  if (sn) gameState.narrativeStyle = sn.value;
+  const sl = document.getElementById('s-length');
+  if (sl) gameState.responseLength = sl.value;
+  // Token limits
+  const li = document.getElementById('s-limit-in');
+  const lo = document.getElementById('s-limit-out');
+  if (li) gameState.limitIn  = parseInt(li.value, 10) || 0;
+  if (lo) gameState.limitOut = parseInt(lo.value, 10) || 0;
+  // difficulty already saved live via selectDiff()
+  const st = document.getElementById('s-theme');
+  if (st) {
+    const newTheme = st.value;
+    const oldTheme = gameState.worldTheme;
+    applyTheme(newTheme);
+    if (newTheme !== oldTheme) {
+      // World has changed — update location, inventory, stats to match new world + current class
+      if (confirm(`Сменить мир на "${newTheme}"? Местоположение, инвентарь и характеристики будут обновлены под новый сеттинг. Текущий мир будет сохранён в слот — вы сможете вернуться.`)) {
+        // Save current world to slot BEFORE switching
+        saveWorldToSlot({ ...gameState });
+
+        const ws = getWorldStartState(newTheme, gameState.charClass);
+        gameState.location  = ws.location;
+        gameState.weather   = ws.weather;
+        gameState.hp        = ws.hp;
+        gameState.hpMax     = ws.hpMax;
+        gameState.mp        = ws.mp;
+        gameState.mpMax     = ws.mpMax;
+        gameState.inventory = ws.inventory;
+        updateUI();
+        addToLog({ type: 'system', text: `🌍 Мир изменён → ${newTheme}. Вы оказались в: ${ws.location}.` });
+        // Prompt AI to narrate the world transition
+        const transitionPrompt = `Игрок перенёсся в новый мир — ${themeSettings[newTheme] || newTheme}. Персонаж ${gameState.charName} (${gameState.charClass}) оказывается в ${ws.location}. Опиши короткое (1-2 абзаца) атмосферное вступление для этого нового места — что он видит, слышит, чувствует. Учитывай его класс и характер.`;
+        callAI(transitionPrompt, true);
+      } else {
+        applyTheme(oldTheme); // revert visual theme
+        st.value = oldTheme;  // revert selector value too
+      }
+    }
+  }
+  autoSave();
+  addToLog({ type: 'system', text: '⚙ Настройки применены.' });
+  closeSettings();
+}
+
+// Close modal on overlay click
+document.getElementById('settings-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeSettings();
+});
+
+// ── Warn before closing tab if game is active ──
+window.addEventListener('beforeunload', (e) => {
+  if (gameState.charName && gameState.charName !== 'Герой' && gameState.history.length > 0) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// ── On mobile, sidebar starts hidden ──
+(function initMobile() {
+  if (window.innerWidth <= 700) {
+    gameState.sidebarHidden = true;
+    const screen = document.getElementById('game-screen');
+    if (screen) screen.classList.add('sidebar-hidden');
+  }
+})();
+
+// ══════════════════════════════════════
+// INIT — check for existing save
+// ══════════════════════════════════════
+(function init() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) {
+      const save = JSON.parse(raw);
+      if (save.apiKey && save.charName) {
+        const resume = confirm(`Найдено сохранение персонажа "${save.charName}" (${save.charClass}). Продолжить?`);
+        if (resume) {
+          save.apiKey = atob(save.apiKey);
+          Object.assign(gameState, save);
+          // Restore npcs if missing in old save
+          if (!gameState.npcs) gameState.npcs = {};
+          if (!gameState.historySummary) gameState.historySummary = '';
+          if (!gameState.quest) gameState.quest = null;
+          if (!gameState.tokensIn) gameState.tokensIn = 0;
+          if (!gameState.tokensOut) gameState.tokensOut = 0;
+          applyTheme(gameState.worldTheme || 'fantasy');
+          updateUI();
+          document.getElementById('setup-screen').classList.add('hidden');
+          document.getElementById('game-screen').classList.add('visible');
+          if (gameState.sidebarHidden) {
+            document.getElementById('game-screen').classList.add('sidebar-hidden');
+          }
+          rebuildLog();
+          addToLog({ type: 'system', text: `📂 Добро пожаловать обратно, ${gameState.charName}. История продолжается...` });
+          return;
+        }
+      }
+    }
+  } catch(e) {}
+
+  // ── Pre-fill setup screen if coming from "New World" ──
+  try {
+    const nwKey      = sessionStorage.getItem('nw_key');
+    const nwProvider = sessionStorage.getItem('nw_provider');
+    const nwModel    = sessionStorage.getItem('nw_model');
+    if (nwKey) {
+      const keyInput = document.getElementById('api-key');
+      const provSel  = document.getElementById('ai-provider');
+      const modSel   = document.getElementById('ai-model');
+      if (keyInput)  keyInput.value  = nwKey;
+      if (provSel)   provSel.value   = nwProvider || 'anthropic';
+      if (modSel)    modSel.value    = nwModel    || '';
+      // Trigger model list update
+      updateProviderHint();
+      if (nwModel && modSel) modSel.value = nwModel;
+      // Show slot list on setup screen so player can also return to old world
+      sessionStorage.removeItem('nw_key');
+      sessionStorage.removeItem('nw_provider');
+      sessionStorage.removeItem('nw_model');
+      renderSetupSlots();
+    }
+  } catch(e) {}
+})();
+</script>
+
+<!-- ═══════════════════════════════════════════════════
+     ФИКС СТАТОВ + УСКОРИТЕЛЬ + ЛИМИТЫ ТОКЕНОВ
+     ═══════════════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  // ── 1. УСКОРИТЕЛЬ + ЛИМИТ ТОКЕНОВ ────────────────────────────
+  const _origFetch = window.fetchFromProvider;
+  if (_origFetch) {
+    window.fetchFromProvider = async function(messages) {
+      const gs = window.gameState;
+
+      // Проверяем лимиты ДО запроса
+      if (gs) {
+        const limitIn  = gs.limitIn  || 0;
+        const limitOut = gs.limitOut || 0;
+        if (limitIn  > 0 && gs.tokensIn  >= limitIn) {
+          const msg = `🛑 Достигнут лимит входящих токенов (${gs.tokensIn.toLocaleString()} / ${limitIn.toLocaleString()}). Откройте Настройки, чтобы увеличить лимит или сбросить счётчик.`;
+          if (window.addToLog) window.addToLog({ type: 'system', text: msg });
+          if (window.setLoading) window.setLoading(false);
+          throw new Error('Лимит входящих токенов достигнут');
+        }
+        if (limitOut > 0 && gs.tokensOut >= limitOut) {
+          const msg = `🛑 Достигнут лимит исходящих токенов (${gs.tokensOut.toLocaleString()} / ${limitOut.toLocaleString()}). Откройте Настройки, чтобы увеличить лимит или сбросить счётчик.`;
+          if (window.addToLog) window.addToLog({ type: 'system', text: msg });
+          if (window.setLoading) window.setLoading(false);
+          throw new Error('Лимит исходящих токенов достигнут');
+        }
+      }
+
+      // Ускоритель: урезаем историю до 8 сообщений (= HISTORY_WINDOW)
+      const MAX = 8;
+      const slim = messages.length > MAX ? messages.slice(-MAX) : messages;
+      const result = await _origFetch(slim);
+
+      // Предупреждение при приближении к лимиту (80%)
+      if (gs) {
+        const limitIn  = gs.limitIn  || 0;
+        const limitOut = gs.limitOut || 0;
+        if (limitIn  > 0 && gs.tokensIn  >= limitIn  * 0.8 && gs.tokensIn  < limitIn) {
+          const rem = limitIn - gs.tokensIn;
+          if (window.addToLog) window.addToLog({ type: 'system', text: `⚠️ Внимание: осталось ~${rem.toLocaleString()} входящих токенов из лимита.` });
+        }
+        if (limitOut > 0 && gs.tokensOut >= limitOut * 0.8 && gs.tokensOut < limitOut) {
+          const rem = limitOut - gs.tokensOut;
+          if (window.addToLog) window.addToLog({ type: 'system', text: `⚠️ Внимание: осталось ~${rem.toLocaleString()} исходящих токенов из лимита.` });
+        }
+      }
+
+      return result;
+    };
+  }
+
+  // ── 2. Кнопка сброса счётчиков токенов ──────────────────────
+  // Добавляем кнопку сброса рядом со статусом, после загрузки DOM
+  window.addEventListener('DOMContentLoaded', () => {
+    const statusEl = document.getElementById('tok-limit-status');
+    if (statusEl && !document.getElementById('tok-reset-btn')) {
+      const btn = document.createElement('button');
+      btn.id = 'tok-reset-btn';
+      btn.textContent = '🔄 Сбросить счётчик токенов';
+      btn.style.cssText = 'margin-top:8px;padding:5px 10px;background:transparent;border:1px solid var(--border);color:var(--text-dim);font-family:\'Cinzel\',serif;font-size:0.6rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;display:block;';
+      btn.onclick = () => {
+        if (window.gameState) {
+          window.gameState.tokensIn  = 0;
+          window.gameState.tokensOut = 0;
+          if (window.autoSave) window.autoSave();
+          const bar = document.getElementById('token-bar');
+          if (bar) {
+            document.getElementById('tok-in').textContent  = '0';
+            document.getElementById('tok-out').textContent = '0';
+            document.getElementById('tok-cost').textContent = '';
+          }
+          statusEl.textContent = '✅ Счётчик сброшен.';
+        }
+      };
+      statusEl.parentNode.insertBefore(btn, statusEl.nextSibling);
+    }
+  });
+
+  // ── 3. ФИКС parseStats — MP восстанавливается при level-up ──
+  const _origParseStats = window.parseStats;
+  if (_origParseStats) {
+    window.parseStats = function(text) {
+      const levelBefore = window.gameState ? window.gameState.level : 0;
+      _origParseStats(text);
+      const gs = window.gameState;
+      if (gs && gs.level > levelBefore) {
+        gs.mp = gs.mpMax;
+        if (window.updateUI) window.updateUI();
+      }
+    };
+  }
+
+  // ── 4. Гарантированный updateUI после каждого callAI ────────
+  const _origCallAI = window.callAI;
+  if (_origCallAI) {
+    window.callAI = async function(userMessage, isSystem = false) {
+      const result = await _origCallAI(userMessage, isSystem);
+      setTimeout(() => { if (window.updateUI) window.updateUI(); }, 50);
+      return result;
+    };
+  }
+
+  // ── 5. ТУРБО-РЕЖИМ ──────────────────────────────────────────
+  // CSS для отключения анимаций
+  const TURBO_STYLE_ID = 'turbo-mode-style';
+  const TURBO_CSS = `
+    .stat-fill, .npc-fill, .npc-popup-fill { transition: none !important; }
+    .stat-row.flash-up, .stat-row.flash-down { animation: none !important; background: transparent !important; }
+    .inv-item.flash-add, .inv-item.flash-remove { animation: none !important; }
+    .npc-row.flash-up, .npc-row.flash-down { animation: none !important; }
+    .npc-delta { display: none !important; }
+    .story-entry { animation: none !important; opacity: 1 !important; }
+    #bar-hp, #bar-mp, #bar-xp { transition: none !important; }
+  `;
+
+  function applyTurboMode(enabled) {
+    const existing = document.getElementById(TURBO_STYLE_ID);
+    if (enabled) {
+      if (!existing) {
+        const s = document.createElement('style');
+        s.id = TURBO_STYLE_ID;
+        s.textContent = TURBO_CSS;
+        document.head.appendChild(s);
+      }
+      if (window.gameState) window.gameState._turboMode = true;
+    } else {
+      if (existing) existing.remove();
+      if (window.gameState) window.gameState._turboMode = false;
+    }
+  }
+
+  function addTurboToggle() {
+    if (document.getElementById('turbo-toggle-wrap')) return;
+    const section = document.querySelector('#settings-modal .settings-section-title');
+    if (!section) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'turbo-toggle-wrap';
+    wrap.style.cssText = 'display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px;padding:8px 12px;background:rgba(0,0,0,0.25);border:1px solid var(--border);';
+
+    const turboOn = localStorage.getItem('eldora_turbo') === '1';
+    wrap.innerHTML = `
+      <div>
+        <div style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:1px;color:var(--gold);">⚡ ТУРБО-РЕЖИМ</div>
+        <div style="font-size:0.65rem;color:var(--text-dim);margin-top:3px;">Отключает анимации — ответы ощущаются быстрее</div>
+      </div>
+      <label style="position:relative;display:inline-block;width:48px;height:24px;flex-shrink:0;cursor:pointer;">
+        <input type="checkbox" id="turbo-chk" ${turboOn ? 'checked' : ''} style="opacity:0;width:0;height:0;position:absolute;">
+        <span id="turbo-track" style="position:absolute;inset:0;border-radius:24px;border:1px solid var(--gold-dim);background:${turboOn ? '#3a6a2a' : '#3a3028'};transition:background 0.3s;"></span>
+        <span id="turbo-knob" style="position:absolute;width:18px;height:18px;border-radius:50%;top:2px;left:${turboOn ? '27px' : '3px'};background:var(--gold-dim);transition:left 0.3s;"></span>
+      </label>`;
+
+    section.parentNode.insertBefore(wrap, section.nextSibling);
+    applyTurboMode(turboOn);
+
+    document.getElementById('turbo-chk').addEventListener('change', function() {
+      const on = this.checked;
+      localStorage.setItem('eldora_turbo', on ? '1' : '0');
+      document.getElementById('turbo-track').style.background = on ? '#3a6a2a' : '#3a3028';
+      document.getElementById('turbo-knob').style.left = on ? '27px' : '3px';
+      applyTurboMode(on);
+      if (window.addToLog) window.addToLog({ type: 'system', text: on ? '⚡ Турбо-режим включён — анимации отключены.' : '🐢 Турбо-режим выключен.' });
+    });
+  }
+
+  // Вставляем переключатель при открытии настроек
+  const _origOpenSettings = window.openSettings;
+  if (_origOpenSettings) {
+    window.openSettings = function() {
+      _origOpenSettings();
+      setTimeout(addTurboToggle, 30);
+    };
+  }
+
+  // Применяем турбо сразу при загрузке (если был включён)
+  if (localStorage.getItem('eldora_turbo') === '1') applyTurboMode(true);
+
+  console.log('✅ Патч: лимиты токенов + ускоритель + level-up MP + UI-update + турбо-режим.');
+})();
+</script>
+
+<!-- NPC detail popup — at body level so it's not clipped by sidebar overflow -->
+<div class="npc-popup" id="npc-popup">
+  <div class="npc-popup-name" id="npc-popup-name"></div>
+  <div class="npc-popup-role" id="npc-popup-role"></div>
+  <span class="npc-popup-mood" id="npc-popup-mood"></span>
+  <div class="npc-popup-bar-wrap">
+    <div class="npc-popup-bar"><div class="npc-popup-fill" id="npc-popup-fill"></div></div>
+    <div class="npc-popup-score" id="npc-popup-score"></div>
+  </div>
+  <div class="npc-popup-note" id="npc-popup-note" style="display:none"></div>
+  <div class="npc-popup-place" id="npc-popup-place" style="display:none"></div>
+</div>
+</body>
+</html>
